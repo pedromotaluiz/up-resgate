@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#000000" />
   <title>UP Piloto & UP Resgate</title>
   <script src="native-bridge.js"></script>
+  <!-- Mapa Interativo (carrega só quando há internet; offline cai pro radar) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --bg: #000000;
@@ -72,8 +75,8 @@
     .btn-amber { background: var(--amber); color: #000; }
     .btn-red { background: var(--red); color: #fff; }
     .btn-dark { background: var(--surface-2); color: #fff; border: 2px solid var(--border); }
-    .btn-sm { padding: 12px 14px; font-size: 16px; }
-    .row { display: flex; gap: 10px; }
+    .btn-sm { padding: 11px 12px; font-size: 15px; }
+    .row { display: flex; gap: 8px; }
     .row > * { flex: 1; }
     .hero-btn {
       min-height: 110px; flex-direction: column; align-items: flex-start; text-align: left;
@@ -121,9 +124,13 @@
     #pocketOverlay.active { display: flex; }
     .pocket-hint { color: #333; font-size: 18px; font-weight: 800; margin-top: 16px; }
     .pocket-status { color: #1b5e20; font-size: 22px; font-weight: 900; }
+    #liveMap {
+      width: 100%; height: 340px; background: #111; border: 2px solid var(--border);
+      border-radius: 16px; margin-bottom: 10px; z-index: 1;
+    }
     #radarCanvas {
-      width: 100%; height: 300px; background: #000; border: 2px solid var(--border);
-      border-radius: 16px; display: block; margin-bottom: 12px;
+      width: 100%; height: 340px; background: #000; border: 2px solid var(--border);
+      border-radius: 16px; display: none; margin-bottom: 10px;
     }
     .pilot-card {
       background: var(--surface); border: 2px solid var(--border);
@@ -161,7 +168,7 @@
 
     <button class="btn hero-btn resgate" onclick="openResgateScreen()">
       <span class="title">🚐 UP RESGATE</span>
-      <span class="sub">Criar sala de 4 dígitos e acompanhar todos os pilotos ao vivo</span>
+      <span class="sub">Mapa Satélite/Ruas ao vivo com todos os pilotos da sala</span>
     </button>
 
     <div class="card">
@@ -277,7 +284,7 @@
     </button>
   </section>
 
-  <!-- TELA 4: UP RESGATE (SALA 4 DÍGITOS + RADAR AO VIVO) -->
+  <!-- TELA 4: UP RESGATE (MAPA REAL + RADAR OFFLINE) -->
   <section id="screenResgate" class="screen">
     <div class="topbar">
       <button class="btn btn-dark btn-sm" style="width:auto;" onclick="closeResgateScreen()">← Voltar</button>
@@ -308,20 +315,27 @@
         </div>
       </div>
 
-      <canvas id="radarCanvas" width="560" height="300"></canvas>
+      <!-- Seletor de Visualização: Satélite / Ruas / Radar Offline -->
+      <div class="row" style="margin-bottom:10px;">
+        <button class="btn btn-blue btn-sm" id="btnViewSat" onclick="setMapView('hybrid')">🛰️ Satélite</button>
+        <button class="btn btn-dark btn-sm" id="btnViewStreet" onclick="setMapView('street')">🗺️ Ruas</button>
+        <button class="btn btn-dark btn-sm" id="btnViewRadar" onclick="setMapView('radar')">📡 Radar</button>
+      </div>
+
+      <div id="liveMap"></div>
+      <canvas id="radarCanvas" width="560" height="340"></canvas>
 
       <div class="row" style="margin-bottom:14px;">
-        <button class="btn btn-dark btn-sm" onclick="changeRadarZoom(0.5)">🔍 Zoom +</button>
-        <button class="btn btn-dark btn-sm" onclick="changeRadarZoom(2)">🔎 Zoom -</button>
         <button class="btn btn-blue btn-sm" onclick="locateResgate()">📍 Meu GPS</button>
+        <button class="btn btn-dark btn-sm" onclick="centerOnPilots()">🎯 Centralizar Pilotos</button>
       </div>
 
       <div id="resgatePilotsList"></div>
 
       <div class="card" style="margin-top:14px;">
         <p class="card-title">Plano B: Colar SMS de Piloto sem Internet</p>
-        <textarea id="smsPasteInput" rows="2" placeholder="Cole o SMS aqui para plotar no radar..."></textarea>
-        <button class="btn btn-dark btn-sm" onclick="parsePastedSMS()">➕ Plotar SMS no Radar</button>
+        <textarea id="smsPasteInput" rows="2" placeholder="Cole o SMS aqui para plotar no mapa..."></textarea>
+        <button class="btn btn-dark btn-sm" onclick="parsePastedSMS()">➕ Plotar SMS no Mapa</button>
       </div>
     </div>
   </section>
@@ -349,14 +363,9 @@
     };
 
     let flight = {
-      active: false,
-      status: 'VOANDO',
-      lastPos: null,
-      watchId: null,
-      smsTimerId: null,
-      nextSmsAt: null,
-      lastCloudSync: 0,
-      batteryPct: '--'
+      active: false, status: 'VOANDO', lastPos: null,
+      watchId: null, smsTimerId: null, nextSmsAt: null,
+      lastCloudSync: 0, batteryPct: '--'
     };
 
     let resgatePos = null;
@@ -366,6 +375,13 @@
     let resgatePollId = null;
     let db = null;
     let lastPocketTap = 0;
+
+    // Variáveis do Mapa Leaflet
+    let map = null;
+    let currentTileLayer = null;
+    let pilotMarkersLayer = null;
+    let resgateMarker = null;
+    let mapViewMode = 'hybrid'; // 'hybrid' | 'street' | 'radar'
 
     // ======= INDEXEDDB (FILA OFFLINE) =======
     function initDB() {
@@ -390,9 +406,7 @@
       if (!db) return;
       const tx = db.transaction('points', 'readonly');
       const req = tx.objectStore('points').count();
-      req.onsuccess = () => {
-        document.getElementById('queueCountHome').textContent = req.result || 0;
-      };
+      req.onsuccess = () => { document.getElementById('queueCountHome').textContent = req.result || 0; };
     }
 
     // ======= UTILITÁRIOS =======
@@ -478,7 +492,7 @@
     function removeContact(idx) { config.contacts.splice(idx, 1); saveConfig(); renderContacts(); }
     function getSelectedContacts() { return config.contacts.filter(c => c.selected); }
 
-    // ======= FIREBASE REST (SALA 4 DÍGITOS) =======
+    // ======= FIREBASE REST =======
     async function pushPilotToCloud(force = false) {
       if (!flight.active || !flight.lastPos || !config.pilotRoomPin || config.pilotRoomPin.length !== 4) return;
       const now = Date.now();
@@ -519,14 +533,12 @@
         const list = [];
         if (data && typeof data === 'object') {
           Object.values(data).forEach(p => {
-            if (p && typeof p.lat === 'number' && typeof p.lng === 'number') {
-              list.push(p);
-            }
+            if (p && typeof p.lat === 'number' && typeof p.lng === 'number') list.push(p);
           });
         }
-        // Junta pilotos da nuvem + eventuais pilotos colados por SMS
         resgatePilots = [...list, ...smsPilots];
         renderResgatePilots();
+        updateMapMarkers();
         drawRadar();
       } catch (e) {}
     }
@@ -551,9 +563,7 @@
             await window.NativeBridge.sendSMS(c.phone, message);
             okCount++;
           }
-        } catch (err) {
-          toast('Erro SMS (' + c.name + '): ' + (err.message || err));
-        }
+        } catch (err) { toast('Erro SMS (' + c.name + '): ' + (err.message || err)); }
       }
       if (okCount > 0) { toast(`SMS enviado para ${okCount} contato(s)!`); return true; }
       return false;
@@ -570,12 +580,8 @@
     // ======= VOO & GPS (PILOTO) =======
     async function startFlight() {
       saveConfig();
-      if (config.pilotRoomPin.length !== 4) {
-        return toast('Digite a senha de 4 dígitos da sala do resgate!');
-      }
-      if (config.smsEnabled && !getSelectedContacts().length) {
-        return toast('Marque ao menos 1 contato de SMS ou desative o SMS.');
-      }
+      if (config.pilotRoomPin.length !== 4) return toast('Digite a senha de 4 dígitos da sala!');
+      if (config.smsEnabled && !getSelectedContacts().length) return toast('Marque ao menos 1 contato de SMS ou desative o SMS.');
 
       flight.active = true;
       flight.status = 'VOANDO';
@@ -603,8 +609,7 @@
       if (!startedNative && navigator.geolocation) {
         flight.watchId = navigator.geolocation.watchPosition(
           (p) => onLoc({
-            lat: p.coords.latitude,
-            lng: p.coords.longitude,
+            lat: p.coords.latitude, lng: p.coords.longitude,
             alt: p.coords.altitude || 0,
             speed: p.coords.speed ? p.coords.speed * 3.6 : 0,
             timestamp: Date.now()
@@ -637,9 +642,8 @@
         return;
       }
       const totalSec = Math.floor(diff / 1000);
-      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
-      const s = String(totalSec % 60).padStart(2, '0');
-      document.getElementById('valNextSms').textContent = `${m}:${s}`;
+      document.getElementById('valNextSms').textContent =
+        `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
     }
 
     async function setFlightStatus(st, sendSmsNow) {
@@ -671,7 +675,89 @@
       lastPocketTap = now;
     }
 
-    // ======= UP RESGATE (SALA 4 DÍGITOS + RADAR) =======
+    // ======= MAPA INTERATIVO (LEAFLET + GOOGLE TILES) =======
+    function initLiveMap() {
+      if (typeof L === 'undefined') {
+        setMapView('radar');
+        return;
+      }
+      if (!map) {
+        map = L.map('liveMap', { zoomControl: true }).setView([-29.32, -49.72], 11);
+        pilotMarkersLayer = L.layerGroup().addTo(map);
+      }
+      applyTileLayer(mapViewMode === 'street' ? 'street' : 'hybrid');
+      setTimeout(() => { if (map) map.invalidateSize(); }, 250);
+    }
+
+    function applyTileLayer(type) {
+      if (!map || typeof L === 'undefined') return;
+      if (currentTileLayer) map.removeLayer(currentTileLayer);
+      const url = type === 'street'
+        ? 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}'
+        : 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}';
+      currentTileLayer = L.tileLayer(url, { maxZoom: 20, attribution: 'Google' }).addTo(map);
+    }
+
+    function setMapView(mode) {
+      mapViewMode = mode;
+      const hasLeaflet = typeof L !== 'undefined';
+      const showRadar = (mode === 'radar') || !hasLeaflet;
+
+      document.getElementById('liveMap').style.display = showRadar ? 'none' : 'block';
+      document.getElementById('radarCanvas').style.display = showRadar ? 'block' : 'none';
+
+      document.getElementById('btnViewSat').className = (!showRadar && mode === 'hybrid') ? 'btn btn-blue btn-sm' : 'btn btn-dark btn-sm';
+      document.getElementById('btnViewStreet').className = (!showRadar && mode === 'street') ? 'btn btn-blue btn-sm' : 'btn btn-dark btn-sm';
+      document.getElementById('btnViewRadar').className = showRadar ? 'btn btn-blue btn-sm' : 'btn btn-dark btn-sm';
+
+      if (showRadar) {
+        drawRadar();
+      } else {
+        initLiveMap();
+        applyTileLayer(mode);
+        updateMapMarkers();
+      }
+    }
+
+    function updateMapMarkers() {
+      if (!map || !pilotMarkersLayer || typeof L === 'undefined') return;
+      pilotMarkersLayer.clearLayers();
+
+      resgatePilots.forEach(p => {
+        const st = p.status || 'VOANDO';
+        const color = st.includes('ATENCAO') ? '#ff1744' : (st.includes('POUSEI') ? '#00e676' : '#2979ff');
+        const marker = L.circleMarker([p.lat, p.lng], {
+          radius: 10, fillColor: color, color: '#ffffff', weight: 3, opacity: 1, fillOpacity: 0.95
+        }).addTo(pilotMarkersLayer);
+
+        marker.bindTooltip(`${p.name} (${p.alt}m)`, { permanent: true, direction: 'top', offset: [0, -10] });
+        marker.bindPopup(`
+          <div style="color:#000; font-family:sans-serif; min-width:160px;">
+            <strong>🪂 ${p.name}</strong><br>
+            Status: <b>${st}</b><br>
+            Alt: ${p.alt}m • Vel: ${p.speed || 0} km/h<br>
+            <a href="https://maps.google.com/?q=${p.lat},${p.lng}" target="_blank" style="display:inline-block;margin-top:6px;font-weight:bold;color:#1565c0;">Abrir rota no Maps</a>
+          </div>
+        `);
+      });
+
+      if (resgatePos) {
+        if (resgateMarker) map.removeLayer(resgateMarker);
+        resgateMarker = L.circleMarker([resgatePos.lat, resgatePos.lng], {
+          radius: 9, fillColor: '#ffab00', color: '#000', weight: 3, fillOpacity: 1
+        }).addTo(map).bindTooltip('🚐 Resgate', { direction: 'bottom' });
+      }
+    }
+
+    function centerOnPilots() {
+      if (!map || typeof L === 'undefined') return;
+      const pts = resgatePilots.map(p => [p.lat, p.lng]);
+      if (resgatePos) pts.push([resgatePos.lat, resgatePos.lng]);
+      if (!pts.length) return toast('Nenhum piloto na sala ainda.');
+      map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 15 });
+    }
+
+    // ======= UP RESGATE (SALA 4 DÍGITOS) =======
     function openResgateScreen() {
       showScreen('screenResgate');
       if (config.resgateRoomPin && config.resgateRoomPin.length === 4) {
@@ -685,8 +771,7 @@
     }
 
     function generateRandomPin() {
-      const pin = String(Math.floor(1000 + Math.random() * 9000));
-      document.getElementById('resgatePinInput').value = pin;
+      document.getElementById('resgatePinInput').value = String(Math.floor(1000 + Math.random() * 9000));
     }
 
     function joinResgateRoom(silent = false) {
@@ -699,11 +784,12 @@
       document.getElementById('resgateSetupCard').style.display = 'none';
       document.getElementById('resgateActivePanel').style.display = 'block';
 
+      setMapView(navigator.onLine ? 'hybrid' : 'radar');
+
       if (resgatePollId) clearInterval(resgatePollId);
       fetchRoomPilots();
       resgatePollId = setInterval(fetchRoomPilots, 5000);
-      drawRadar();
-      if (!silent) toast(`Sala ${pin} aberta! Envie a senha aos pilotos.`);
+      if (!silent) toast(`Sala ${pin} aberta!`);
     }
 
     function leaveResgateRoom() {
@@ -715,24 +801,22 @@
     function copyRoomInvite() {
       const pin = config.resgateRoomPin;
       const text = `🚐 UP RESGATE ATIVO!\nSenha da sala de hoje: *${pin}*\nColoque essa senha no UP Piloto antes de decolar.`;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => toast('Convite copiado! Cole no WhatsApp.'));
-      } else {
-        toast('Senha da sala: ' + pin);
-      }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Convite copiado! Cole no WhatsApp.'));
+      else toast('Senha da sala: ' + pin);
     }
 
     function locateResgate() {
       if (!navigator.geolocation) return toast('GPS indisponível.');
       navigator.geolocation.getCurrentPosition(
-        (p) => { resgatePos = { lat: p.coords.latitude, lng: p.coords.longitude }; drawRadar(); toast('Seu GPS atualizado!'); },
+        (p) => {
+          resgatePos = { lat: p.coords.latitude, lng: p.coords.longitude };
+          updateMapMarkers();
+          if (map && mapViewMode !== 'radar') map.setView([resgatePos.lat, resgatePos.lng], 14);
+          drawRadar();
+          toast('Seu GPS atualizado!');
+        },
         () => toast('Não foi possível obter seu GPS.')
       );
-    }
-
-    function changeRadarZoom(factor) {
-      radarRangeKm = Math.max(2, Math.min(200, Math.round(radarRangeKm * factor)));
-      drawRadar();
     }
 
     function parsePastedSMS() {
@@ -748,22 +832,20 @@
         name: (nameMatch ? nameMatch[1].trim() : 'Piloto') + ' (SMS)',
         status: statusMatch ? statusMatch[1].trim() : 'SMS',
         alt: altMatch ? altMatch[1] : '--',
-        speed: '--',
-        battery: '--',
-        lat: parseFloat(coordMatch[1]),
-        lng: parseFloat(coordMatch[2]),
+        speed: '--', battery: '--',
+        lat: parseFloat(coordMatch[1]), lng: parseFloat(coordMatch[2]),
         updatedAt: Date.now()
       });
       document.getElementById('smsPasteInput').value = '';
       fetchRoomPilots();
-      toast('Piloto plotado no radar!');
+      setTimeout(centerOnPilots, 400);
+      toast('Piloto plotado no mapa!');
     }
 
     function formatAgo(ts) {
       if (!ts) return '--';
       const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-      if (sec < 60) return `há ${sec}s`;
-      return `há ${Math.floor(sec / 60)} min`;
+      return sec < 60 ? `há ${sec}s` : `há ${Math.floor(sec / 60)} min`;
     }
 
     function renderResgatePilots() {
@@ -816,11 +898,11 @@
       ctx.fillStyle = '#6b7280';
       ctx.font = 'bold 14px sans-serif';
       ctx.fillText('N', cx - 5, 16);
-      ctx.fillText(`Raio: ${radarRangeKm} km`, 12, 22);
+      ctx.fillText(`Radar Offline (${radarRangeKm} km)`, 12, 22);
 
       const center = resgatePos || (resgatePilots[0] ? { lat: resgatePilots[0].lat, lng: resgatePilots[0].lng } : null);
       if (resgatePos) {
-        ctx.fillStyle = '#2979ff';
+        ctx.fillStyle = '#ffab00';
         ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
       }
       if (!center) return;
