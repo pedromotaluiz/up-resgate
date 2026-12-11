@@ -44,13 +44,17 @@
     .dot.offline { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
     .dot.alert { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
-    /* Cabeçalho com Logo UP Resgate */
+    /* Logo na Tela Inicial */
     .logo-header {
-      text-align: center; padding: 8px 0 18px 0;
+      text-align: center; padding: 4px 0 16px 0;
+    }
+    .app-logo-img {
+      width: 190px; max-width: 62%; height: auto; border-radius: 20px;
+      display: block; margin: 0 auto;
     }
     .logo-sub {
       font-size: 11px; letter-spacing: 2.5px; color: var(--muted);
-      font-weight: 800; margin-top: 4px; text-transform: uppercase;
+      font-weight: 800; margin-top: 6px; text-transform: uppercase;
     }
 
     .card {
@@ -65,7 +69,7 @@
     input[type="text"], input[type="tel"], input[type="number"], select, textarea {
       width: 100%; background: #000; color: #fff; border: 2px solid var(--border);
       border-radius: 12px; padding: 14px; font-size: 18px; font-weight: 700;
-      margin-bottom: 12px; outline: none;
+      margin-bottom: 12px; outline: none; user-select: text;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 10px rgba(0,230,118,0.2); }
     .pin-input {
@@ -89,8 +93,8 @@
     .row > * { flex: 1; }
 
     .hero-btn {
-      min-height: 108px; flex-direction: column; align-items: flex-start; text-align: left;
-      padding: 20px; margin-bottom: 14px; border: 2px solid var(--border);
+      min-height: 104px; flex-direction: column; align-items: flex-start; text-align: left;
+      padding: 18px 20px; margin-bottom: 14px; border: 2px solid var(--border);
       background: linear-gradient(145deg, #0b0d12 0%, #050507 100%); color: #fff;
     }
     .hero-btn .title { font-size: 25px; font-weight: 900; letter-spacing: 0.5px; }
@@ -101,13 +105,11 @@
     .hero-btn.resgate .title { color: var(--blue); }
 
     /* Botão discreto Amança Burro */
-    .footer-discrete {
-      margin-top: 22px; text-align: center;
-    }
+    .footer-discrete { margin-top: 22px; text-align: center; }
     .btn-amanca {
       background: transparent; color: #525866; border: 1px solid #1c1f26;
       border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 700;
-      cursor: pointer; letter-spacing: 0.5px; transition: all 0.15s ease;
+      cursor: pointer; letter-spacing: 0.5px;
     }
     .btn-amanca:active { color: var(--green); border-color: var(--green); }
 
@@ -115,14 +117,43 @@
     .manual-step {
       background: #07080a; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
       border: 1px solid var(--border); border-left: 4px solid var(--green);
-      box-shadow: 0 0 14px rgba(0, 230, 118, 0.08);
     }
-    .manual-step.step-red { border-left-color: var(--red); box-shadow: 0 0 14px rgba(255, 23, 68, 0.08); }
-    .manual-step.step-blue { border-left-color: var(--blue); box-shadow: 0 0 14px rgba(41, 121, 255, 0.08); }
+    .manual-step.step-red { border-left-color: var(--red); }
+    .manual-step.step-blue { border-left-color: var(--blue); }
     .manual-num { font-size: 13px; font-weight: 900; letter-spacing: 1px; color: var(--green); margin-bottom: 4px; }
     .manual-step.step-red .manual-num { color: var(--red); }
     .manual-step.step-blue .manual-num { color: var(--blue); }
     .manual-text { font-size: 15px; line-height: 1.45; color: #e5e7eb; margin: 0; }
+
+    /* Mensagens do Piloto (Vermelho -> Verde após leitura) */
+    .msg-counter {
+      text-align: right; font-size: 13px; font-weight: 800; color: var(--muted);
+      margin-top: -8px; margin-bottom: 10px;
+    }
+    .pilot-msg-item {
+      border-radius: 12px; padding: 12px 14px; margin-top: 10px;
+      border: 2px solid var(--red); background: #1c050a; color: #ff8a9e;
+    }
+    .pilot-msg-item.msg-read {
+      border-color: var(--green); background: #041c0f; color: #80ffb7;
+    }
+    .pilot-msg-text {
+      font-size: 16px; font-weight: 800; color: #ffffff; margin-bottom: 4px; word-break: break-word;
+    }
+    .pilot-msg-meta {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.3px;
+    }
+
+    /* Mensagens recebidas na tela do Resgate */
+    .resgate-msg-box {
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+      border: 2px solid var(--red); background: #1a060a;
+    }
+    .resgate-msg-box.msg-read {
+      border-color: #1b5e20; background: #06140c;
+    }
+    .resgate-msg-text { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 6px; word-break: break-word; }
+    .resgate-msg-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 
     .contact-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -145,7 +176,7 @@
     .metric-label { font-size: 14px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
     .metric-value { font-size: 46px; font-weight: 900; line-height: 1.05; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .metric-unit { font-size: 16px; color: var(--muted); font-weight: 700; }
-    .status-btn { min-height: 82px; font-size: 24px; margin-bottom: 12px; border: 3px solid transparent; }
+    .status-btn { min-height: 78px; font-size: 22px; margin-bottom: 10px; border: 3px solid transparent; }
     .status-btn.selected { box-shadow: 0 0 0 3px #fff; }
     .coord-box {
       font-family: monospace; font-size: 17px; font-weight: 800; text-align: center;
@@ -197,13 +228,21 @@
     </div>
 
     <div class="logo-header">
-      <svg width="86" height="86" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="6" y="6" width="108" height="108" rx="26" fill="#07090D" stroke="#23262F" stroke-width="2"/>
-        <path d="M46 28H74V46H92V74H74V92H46V74H28V46H46V28Z" stroke="#00E676" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M22 66C44 56 76 52 98 62" stroke="#2979FF" stroke-width="6" stroke-linecap="round"/>
-        <path d="M34 86L84 34M84 34H66M84 34V52" stroke="#FF1744" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div class="logo-sub">PILOTO • TERRA • SOS • RASTREIO</div>
+      <img
+        src="logo.jpg"
+        alt="UP Resgate"
+        class="app-logo-img"
+        onerror="if(!this.dataset.tryPng){this.dataset.tryPng='1';this.src='logo.png';}else{this.style.display='none';document.getElementById('logoFallbackSvg').style.display='inline-block';}"
+      />
+      <div id="logoFallbackSvg" style="display:none;">
+        <svg width="86" height="86" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="108" height="108" rx="26" fill="#07090D" stroke="#23262F" stroke-width="2"/>
+          <path d="M46 28H74V46H92V74H74V92H46V74H28V46H46V28Z" stroke="#00E676" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M22 66C44 56 76 52 98 62" stroke="#2979FF" stroke-width="6" stroke-linecap="round"/>
+          <path d="M34 86L84 34M84 34H66M84 34V52" stroke="#FF1744" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="logo-sub">PILOTO • TERRA • SOS • RASTREIO</div>
+      </div>
     </div>
 
     <button class="btn hero-btn piloto" onclick="showScreen('screenPreFlight')">
@@ -358,6 +397,21 @@
       ⚠️ SOS / LOCAL DIFÍCIL
     </button>
 
+    <!-- MENSAGEM DIRETA PARA O RESGATE (MÁX. 70 CARACTERES) -->
+    <div class="card" style="margin-top:12px; border-color:var(--blue);">
+      <p class="card-title">💬 Mensagem só para o Resgate (máx. 70)</p>
+      <input
+        type="text"
+        id="pilotMsgInput"
+        maxlength="70"
+        placeholder="Ex: Pousei no pasto à direita da ponte"
+        oninput="updateMsgCounter()"
+      />
+      <div class="msg-counter" id="pilotMsgCounter">0 / 70</div>
+      <button class="btn btn-blue btn-sm" onclick="sendPilotMessage()">📤 Enviar Mensagem ao Resgate</button>
+      <div id="pilotSentMessagesList"></div>
+    </div>
+
     <div class="row" style="margin-top:6px;">
       <button class="btn btn-dark btn-sm" onclick="openPocketMode()">🌙 Modo Bolso</button>
       <button class="btn btn-dark btn-sm" onclick="sendManualSMS()">✉️ SMS Agora</button>
@@ -368,7 +422,7 @@
     </button>
   </section>
 
-  <!-- TELA 4: UP RESGATE (MAPA REAL + RADAR OFFLINE) -->
+  <!-- TELA 4: UP RESGATE (MAPA REAL + RADAR OFFLINE + MENSAGENS) -->
   <section id="screenResgate" class="screen">
     <div class="topbar">
       <button class="btn btn-dark btn-sm" style="width:auto;" onclick="closeResgateScreen()">← Voltar</button>
@@ -432,6 +486,7 @@
   <script>
     const FIREBASE_URL = 'https://up-resgate-default-rtdb.firebaseio.com';
     const STORAGE_KEY = 'up_resgate_config_v2';
+    const MSG_STORAGE_KEY = 'up_resgate_pilot_msgs_v1';
 
     let config = {
       pilotName: 'Pedro', pilotRoomPin: '', resgateRoomPin: '',
@@ -440,10 +495,12 @@
 
     let flight = {
       active: false, status: 'VOANDO', lastPos: null,
-      watchId: null, smsTimerId: null, nextSmsAt: null,
-      lastCloudSync: 0, batteryPct: '--'
+      watchId: null, smsTimerId: null, msgSyncTimerId: null,
+      nextSmsAt: null, lastCloudSync: 0, batteryPct: '--'
     };
 
+    let pilotMessages = [];
+    let roomMessagesByPilot = {};
     let resgatePos = null, radarRangeKm = 20, resgatePilots = [], smsPilots = [];
     let resgatePollId = null, db = null, lastPocketTap = 0;
     let map = null, currentTileLayer = null, pilotMarkersLayer = null, resgateMarker = null, mapViewMode = 'hybrid';
@@ -488,8 +545,18 @@
       return (name || 'piloto').toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 24) || 'piloto';
     }
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[s]));
+    }
+
+    function formatTimeHHMM(ts) {
+      if (!ts) return '--:--';
+      return new Date(ts).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
     function loadConfig() {
       try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (saved) config = { ...config, ...saved }; } catch (e) {}
+      try { const sm = JSON.parse(localStorage.getItem(MSG_STORAGE_KEY)); if (Array.isArray(sm)) pilotMessages = sm; } catch (e) {}
       document.getElementById('pilotName').value = config.pilotName || '';
       document.getElementById('pilotRoomPin').value = config.pilotRoomPin || '';
       document.getElementById('resgatePinInput').value = config.resgateRoomPin || '';
@@ -497,6 +564,7 @@
       document.getElementById('smsInterval').value = String(config.smsIntervalMin || 60);
       document.getElementById('smsMode').value = config.smsMode || 'always';
       renderContacts();
+      renderPilotMessages();
     }
 
     function saveConfig() {
@@ -508,12 +576,135 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
     }
 
+    function savePilotMessages() {
+      localStorage.setItem(MSG_STORAGE_KEY, JSON.stringify(pilotMessages.slice(0, 20)));
+    }
+
     function updateNetStatus() {
       const online = navigator.onLine;
       document.getElementById('netDot').className = online ? 'dot' : 'dot offline';
       document.getElementById('netText').textContent = online ? 'ONLINE' : 'OFFLINE OK';
+      if (online && flight.active) syncPilotMessages();
     }
 
+    // ======= MENSAGENS DO PILOTO -> RESGATE (70 CHARS, VERMELHO -> VERDE) =======
+    function updateMsgCounter() {
+      const val = document.getElementById('pilotMsgInput').value || '';
+      document.getElementById('pilotMsgCounter').textContent = `${val.length} / 70`;
+    }
+
+    async function sendPilotMessage() {
+      const input = document.getElementById('pilotMsgInput');
+      const text = (input.value || '').trim().slice(0, 70);
+      if (!text) return toast('Digite uma mensagem curta (até 70 caracteres).');
+      if (!config.pilotRoomPin || config.pilotRoomPin.length !== 4) return toast('Sala inválida.');
+
+      const msg = {
+        id: 'm_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        roomPin: config.pilotRoomPin,
+        pilotId: sanitizeId(config.pilotName),
+        pilotName: config.pilotName,
+        text,
+        createdAt: Date.now(),
+        synced: false,
+        read: false,
+        readAt: null
+      };
+
+      pilotMessages.unshift(msg);
+      savePilotMessages();
+      input.value = '';
+      updateMsgCounter();
+      renderPilotMessages();
+
+      await syncPilotMessages();
+      toast(msg.synced ? 'Mensagem enviada ao resgate!' : 'Sem internet: será enviada assim que reconectar!');
+    }
+
+    async function syncPilotMessages() {
+      if (!flight.active || !config.pilotRoomPin || config.pilotRoomPin.length !== 4) return;
+      const pin = config.pilotRoomPin;
+      const pilotId = sanitizeId(config.pilotName);
+
+      // 1. Envia mensagens pendentes da fila offline
+      for (const m of pilotMessages) {
+        if (m.roomPin !== pin || m.synced) continue;
+        try {
+          const res = await fetch(`${FIREBASE_URL}/salas/${pin}/mensagens/${pilotId}/${m.id}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id: m.id, pilotId, pilotName: m.pilotName, text: m.text,
+              createdAt: m.createdAt, read: false
+            })
+          });
+          if (res.ok) m.synced = true;
+        } catch (e) {}
+      }
+
+      // 2. Verifica se o resgateiro já confirmou a leitura (para mudar de vermelho para verde)
+      try {
+        const res = await fetch(`${FIREBASE_URL}/salas/${pin}/mensagens/${pilotId}.json`);
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote && typeof remote === 'object') {
+            pilotMessages.forEach(m => {
+              if (m.roomPin === pin && remote[m.id] && remote[m.id].read === true) {
+                m.read = true;
+                m.readAt = remote[m.id].readAt || m.readAt;
+                m.synced = true;
+              }
+            });
+          }
+        }
+      } catch (e) {}
+
+      savePilotMessages();
+      renderPilotMessages();
+    }
+
+    function renderPilotMessages() {
+      const box = document.getElementById('pilotSentMessagesList');
+      if (!box) return;
+      const currentPin = config.pilotRoomPin;
+      const list = pilotMessages.filter(m => !currentPin || m.roomPin === currentPin);
+      if (!list.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = list.map(m => {
+        const isRead = !!m.read;
+        const statusText = isRead
+          ? `✅ Lida pelo Resgate (${formatTimeHHMM(m.readAt || m.createdAt)})`
+          : (m.synced ? `🔴 Enviada às ${formatTimeHHMM(m.createdAt)} — aguardando leitura` : `⏳ Sem sinal (${formatTimeHHMM(m.createdAt)}) — enviará ao reconectar`);
+        return `
+          <div class="pilot-msg-item ${isRead ? 'msg-read' : ''}">
+            <div class="pilot-msg-text">${escapeHtml(m.text)}</div>
+            <div class="pilot-msg-meta">${statusText}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function confirmMessageRead(pilotId, msgId) {
+      const pin = config.resgateRoomPin;
+      if (!pin || !pilotId || !msgId) return;
+      try {
+        const res = await fetch(`${FIREBASE_URL}/salas/${pin}/mensagens/${pilotId}/${msgId}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ read: true, readAt: Date.now() })
+        });
+        if (res.ok) {
+          toast('Leitura confirmada! Ficou verde para o piloto.');
+          fetchRoomPilots();
+        }
+      } catch (e) {
+        toast('Sem internet para confirmar leitura.');
+      }
+    }
+
+    // ======= CONTATOS =======
     function renderContacts() {
       const box = document.getElementById('contactsList');
       if (!config.contacts.length) {
@@ -524,7 +715,7 @@
         <div class="contact-item">
           <div class="contact-left">
             <input type="checkbox" ${c.selected ? 'checked' : ''} onchange="toggleContact(${idx}, this.checked)" />
-            <div><div class="contact-name">${c.name}</div><div class="contact-phone">${c.phone}</div></div>
+            <div><div class="contact-name">${escapeHtml(c.name)}</div><div class="contact-phone">${escapeHtml(c.phone)}</div></div>
           </div>
           <button class="btn-del" onclick="removeContact(${idx})">Remover</button>
         </div>
@@ -545,6 +736,7 @@
     function removeContact(idx) { config.contacts.splice(idx, 1); saveConfig(); renderContacts(); }
     function getSelectedContacts() { return config.contacts.filter(c => c.selected); }
 
+    // ======= FIREBASE REST (TELEMETRIA + MENSAGENS DA SALA) =======
     async function pushPilotToCloud(force = false) {
       if (!flight.active || !flight.lastPos || !config.pilotRoomPin || config.pilotRoomPin.length !== 4) return;
       const now = Date.now();
@@ -552,6 +744,7 @@
       flight.lastCloudSync = now;
       const pilotId = sanitizeId(config.pilotName);
       const payload = {
+        id: pilotId,
         name: config.pilotName, status: flight.status,
         lat: flight.lastPos.lat, lng: flight.lastPos.lng,
         alt: Math.round(flight.lastPos.alt || 0), speed: Math.round(flight.lastPos.speed || 0),
@@ -569,18 +762,24 @@
       const pin = config.resgateRoomPin;
       if (!pin || pin.length !== 4) return;
       try {
-        const res = await fetch(`${FIREBASE_URL}/salas/${pin}/pilotos.json`);
+        const res = await fetch(`${FIREBASE_URL}/salas/${pin}.json`);
         if (!res.ok) return;
-        const data = await res.json();
+        const roomData = await res.json() || {};
+        const pilotosObj = roomData.pilotos || {};
+        roomMessagesByPilot = roomData.mensagens || {};
+
         const list = [];
-        if (data && typeof data === 'object') {
-          Object.values(data).forEach(p => { if (p && typeof p.lat === 'number' && typeof p.lng === 'number') list.push(p); });
-        }
+        Object.entries(pilotosObj).forEach(([key, p]) => {
+          if (p && typeof p.lat === 'number' && typeof p.lng === 'number') {
+            list.push({ ...p, id: p.id || key });
+          }
+        });
         resgatePilots = [...list, ...smsPilots];
         renderResgatePilots(); updateMapMarkers(); drawRadar();
       } catch (e) {}
     }
 
+    // ======= SMS =======
     function buildSmsMessage(isTest = false) {
       const name = config.pilotName || 'Piloto';
       if (isTest) return `TESTE UP RESGATE: ${name} conectado na sala ${config.pilotRoomPin || '----'}. Bat: ${flight.batteryPct}%`;
@@ -612,15 +811,17 @@
     }
     async function sendManualSMS() { await dispatchSMS(buildSmsMessage(false)); }
 
+    // ======= VOO & GPS (PILOTO) =======
     async function startFlight() {
       saveConfig();
       if (config.pilotRoomPin.length !== 4) return toast('Digite a senha de 4 dígitos da sala!');
       if (config.smsEnabled && !getSelectedContacts().length) return toast('Marque ao menos 1 contato de SMS ou desative o SMS.');
 
       flight.active = true; flight.status = 'VOANDO';
-      document.getElementById('flightPilotLabel').innerHTML = `UP <span>${config.pilotName}</span>`;
+      document.getElementById('flightPilotLabel').innerHTML = `UP <span>${escapeHtml(config.pilotName)}</span>`;
       document.getElementById('valRoomBadge').textContent = config.pilotRoomPin;
       document.getElementById('valCloudStatus').textContent = 'conectando...';
+      renderPilotMessages();
       showScreen('screenFlight');
 
       const onLoc = (pos) => {
@@ -648,8 +849,13 @@
           { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
         );
       }
+
       if (config.smsEnabled) { scheduleNextSms(); flight.smsTimerId = setInterval(tickSmsClock, 1000); }
       else { document.getElementById('valNextSms').textContent = 'OFF'; }
+
+      if (flight.msgSyncTimerId) clearInterval(flight.msgSyncTimerId);
+      syncPilotMessages();
+      flight.msgSyncTimerId = setInterval(syncPilotMessages, 8000);
     }
 
     function scheduleNextSms() { flight.nextSmsAt = Date.now() + (config.smsIntervalMin * 60 * 1000); }
@@ -681,6 +887,7 @@
       if (flight.watchId !== null) { navigator.geolocation.clearWatch(flight.watchId); flight.watchId = null; }
       if (window.NativeBridge && window.NativeBridge.isNative) { try { await window.NativeBridge.stopBackgroundGPS(); } catch (e) {} }
       if (flight.smsTimerId) { clearInterval(flight.smsTimerId); flight.smsTimerId = null; }
+      if (flight.msgSyncTimerId) { clearInterval(flight.msgSyncTimerId); flight.msgSyncTimerId = null; }
       showScreen('screenHome'); toast('Voo encerrado.');
     }
 
@@ -691,6 +898,7 @@
       lastPocketTap = now;
     }
 
+    // ======= MAPA INTERATIVO =======
     function initLiveMap() {
       if (typeof L === 'undefined') { setMapView('radar'); return; }
       if (!map) {
@@ -732,7 +940,7 @@
           radius: 10, fillColor: color, color: '#ffffff', weight: 3, opacity: 1, fillOpacity: 0.95
         }).addTo(pilotMarkersLayer);
         marker.bindTooltip(`${p.name} (${p.alt}m)`, { permanent: true, direction: 'top', offset: [0, -10] });
-        marker.bindPopup(`<div style="color:#000;font-family:sans-serif;min-width:160px;"><strong>🪂 ${p.name}</strong><br>Status: <b>${st}</b><br>Alt: ${p.alt}m • Vel: ${p.speed || 0} km/h<br><a href="https://maps.google.com/?q=${p.lat},${p.lng}" target="_blank" style="display:inline-block;margin-top:6px;font-weight:bold;color:#1565c0;">Abrir rota no Maps</a></div>`);
+        marker.bindPopup(`<div style="color:#000;font-family:sans-serif;min-width:160px;"><strong>🪂 ${escapeHtml(p.name)}</strong><br>Status: <b>${escapeHtml(st)}</b><br>Alt: ${p.alt}m • Vel: ${p.speed || 0} km/h<br><a href="https://maps.google.com/?q=${p.lat},${p.lng}" target="_blank" style="display:inline-block;margin-top:6px;font-weight:bold;color:#1565c0;">Abrir rota no Maps</a></div>`);
       });
       if (resgatePos) {
         if (resgateMarker) map.removeLayer(resgateMarker);
@@ -750,6 +958,7 @@
       map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 15 });
     }
 
+    // ======= UP RESGATE =======
     function openResgateScreen() {
       showScreen('screenResgate');
       if (config.resgateRoomPin && config.resgateRoomPin.length === 4) joinResgateRoom(true);
@@ -805,6 +1014,7 @@
       const statusMatch = text.match(/\|\s*(VOANDO|POUSEI BEM|ATENCAO[^|]*)/i);
       const altMatch = text.match(/Alt:\s*(\d+)m/i);
       smsPilots.unshift({
+        id: 'sms_' + Date.now(),
         name: (nameMatch ? nameMatch[1].trim() : 'Piloto') + ' (SMS)',
         status: statusMatch ? statusMatch[1].trim() : 'SMS',
         alt: altMatch ? altMatch[1] : '--', speed: '--', battery: '--',
@@ -829,16 +1039,29 @@
       box.innerHTML = resgatePilots.map((p) => {
         const st = p.status || 'VOANDO';
         const cls = st.includes('POUSEI') ? 'status-pousei' : (st.includes('ATENCAO') ? 'status-alerta' : '');
+        const pid = p.id || sanitizeId(p.name);
+        const pMsgsObj = roomMessagesByPilot[pid] || {};
+        const pMsgs = Object.values(pMsgsObj).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 3);
+
+        const msgsHtml = pMsgs.map(m => `
+          <div class="resgate-msg-box ${m.read ? 'msg-read' : ''}">
+            <div class="resgate-msg-text">💬 "${escapeHtml(m.text)}"</div>
+            <div class="resgate-msg-meta">Enviada às ${formatTimeHHMM(m.createdAt)} ${m.read ? '• ✅ Leitura confirmada' : '• 🔴 Nova mensagem'}</div>
+            ${!m.read ? `<button class="btn btn-green btn-sm" onclick="confirmMessageRead('${pid}', '${m.id}')">✅ Confirmar Leitura</button>` : ''}
+          </div>
+        `).join('');
+
         return `
           <div class="pilot-card ${cls}">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong style="font-size:22px;">🪂 ${p.name}</strong>
-              <span class="badge">${st}</span>
+              <strong style="font-size:22px;">🪂 ${escapeHtml(p.name)}</strong>
+              <span class="badge">${escapeHtml(st)}</span>
             </div>
-            <div style="color:var(--muted); font-size:15px; margin-bottom:12px;">
+            <div style="color:var(--muted); font-size:15px; margin-bottom:10px;">
               Alt: ${p.alt}m • Vel: ${p.speed || 0} km/h • Bat: ${p.battery || '--'}%<br>
               Sinal: <strong style="color:#fff">${formatAgo(p.updatedAt)}</strong> • ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}
             </div>
+            ${msgsHtml}
             <div class="row">
               <a class="btn btn-green btn-sm" href="https://maps.google.com/?q=${p.lat},${p.lng}" target="_blank">🗺️ Google Maps</a>
               <a class="btn btn-blue btn-sm" href="https://waze.com/ul?ll=${p.lat},${p.lng}&navigate=yes" target="_blank">🚗 Waze</a>
