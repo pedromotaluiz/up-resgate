@@ -44,10 +44,7 @@
     .dot.offline { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
     .dot.alert { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
-    /* Logo na Tela Inicial */
-    .logo-header {
-      text-align: center; padding: 4px 0 16px 0;
-    }
+    .logo-header { text-align: center; padding: 4px 0 16px 0; }
     .app-logo-img {
       width: 190px; max-width: 62%; height: auto; border-radius: 20px;
       display: block; margin: 0 auto;
@@ -104,7 +101,6 @@
     .hero-btn.resgate { border-color: var(--blue); box-shadow: 0 0 18px rgba(41,121,255,0.18); }
     .hero-btn.resgate .title { color: var(--blue); }
 
-    /* Botão discreto Amança Burro */
     .footer-discrete { margin-top: 22px; text-align: center; }
     .btn-amanca {
       background: transparent; color: #525866; border: 1px solid #1c1f26;
@@ -113,7 +109,6 @@
     }
     .btn-amanca:active { color: var(--green); border-color: var(--green); }
 
-    /* Cards do Manual (Amança Burro) */
     .manual-step {
       background: #07080a; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
       border: 1px solid var(--border); border-left: 4px solid var(--green);
@@ -125,7 +120,6 @@
     .manual-step.step-blue .manual-num { color: var(--blue); }
     .manual-text { font-size: 15px; line-height: 1.45; color: #e5e7eb; margin: 0; }
 
-    /* Mensagens do Piloto (Vermelho -> Verde após leitura) */
     .msg-counter {
       text-align: right; font-size: 13px; font-weight: 800; color: var(--muted);
       margin-top: -8px; margin-bottom: 10px;
@@ -140,18 +134,13 @@
     .pilot-msg-text {
       font-size: 16px; font-weight: 800; color: #ffffff; margin-bottom: 4px; word-break: break-word;
     }
-    .pilot-msg-meta {
-      font-size: 12px; font-weight: 800; letter-spacing: 0.3px;
-    }
+    .pilot-msg-meta { font-size: 12px; font-weight: 800; letter-spacing: 0.3px; }
 
-    /* Mensagens recebidas na tela do Resgate */
     .resgate-msg-box {
       border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
       border: 2px solid var(--red); background: #1a060a;
     }
-    .resgate-msg-box.msg-read {
-      border-color: #1b5e20; background: #06140c;
-    }
+    .resgate-msg-box.msg-read { border-color: #1b5e20; background: #06140c; }
     .resgate-msg-text { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 6px; word-break: break-word; }
     .resgate-msg-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 
@@ -232,7 +221,7 @@
         src="logo.jpg"
         alt="UP Resgate"
         class="app-logo-img"
-        onerror="if(!this.dataset.tryPng){this.dataset.tryPng='1';this.src='logo.png';}else{this.style.display='none';document.getElementById('logoFallbackSvg').style.display='inline-block';}"
+        onerror="if(!this.dataset.step){this.dataset.step='1';this.src='logo.jpeg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='logo.png';}else{this.style.display='none';document.getElementById('logoFallbackSvg').style.display='inline-block';}"
       />
       <div id="logoFallbackSvg" style="display:none;">
         <svg width="86" height="86" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -397,7 +386,6 @@
       ⚠️ SOS / LOCAL DIFÍCIL
     </button>
 
-    <!-- MENSAGEM DIRETA PARA O RESGATE (MÁX. 70 CARACTERES) -->
     <div class="card" style="margin-top:12px; border-color:var(--blue);">
       <p class="card-title">💬 Mensagem só para o Resgate (máx. 70)</p>
       <input
@@ -422,7 +410,7 @@
     </button>
   </section>
 
-  <!-- TELA 4: UP RESGATE (MAPA REAL + RADAR OFFLINE + MENSAGENS) -->
+  <!-- TELA 4: UP RESGATE -->
   <section id="screenResgate" class="screen">
     <div class="topbar">
       <button class="btn btn-dark btn-sm" style="width:auto;" onclick="closeResgateScreen()">← Voltar</button>
@@ -546,7 +534,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[s]));
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
     }
 
     function formatTimeHHMM(ts) {
@@ -587,7 +575,6 @@
       if (online && flight.active) syncPilotMessages();
     }
 
-    // ======= MENSAGENS DO PILOTO -> RESGATE (70 CHARS, VERMELHO -> VERDE) =======
     function updateMsgCounter() {
       const val = document.getElementById('pilotMsgInput').value || '';
       document.getElementById('pilotMsgCounter').textContent = `${val.length} / 70`;
@@ -626,7 +613,6 @@
       const pin = config.pilotRoomPin;
       const pilotId = sanitizeId(config.pilotName);
 
-      // 1. Envia mensagens pendentes da fila offline
       for (const m of pilotMessages) {
         if (m.roomPin !== pin || m.synced) continue;
         try {
@@ -642,7 +628,6 @@
         } catch (e) {}
       }
 
-      // 2. Verifica se o resgateiro já confirmou a leitura (para mudar de vermelho para verde)
       try {
         const res = await fetch(`${FIREBASE_URL}/salas/${pin}/mensagens/${pilotId}.json`);
         if (res.ok) {
@@ -668,10 +653,7 @@
       if (!box) return;
       const currentPin = config.pilotRoomPin;
       const list = pilotMessages.filter(m => !currentPin || m.roomPin === currentPin);
-      if (!list.length) {
-        box.innerHTML = '';
-        return;
-      }
+      if (!list.length) { box.innerHTML = ''; return; }
       box.innerHTML = list.map(m => {
         const isRead = !!m.read;
         const statusText = isRead
@@ -699,12 +681,9 @@
           toast('Leitura confirmada! Ficou verde para o piloto.');
           fetchRoomPilots();
         }
-      } catch (e) {
-        toast('Sem internet para confirmar leitura.');
-      }
+      } catch (e) { toast('Sem internet para confirmar leitura.'); }
     }
 
-    // ======= CONTATOS =======
     function renderContacts() {
       const box = document.getElementById('contactsList');
       if (!config.contacts.length) {
@@ -736,7 +715,6 @@
     function removeContact(idx) { config.contacts.splice(idx, 1); saveConfig(); renderContacts(); }
     function getSelectedContacts() { return config.contacts.filter(c => c.selected); }
 
-    // ======= FIREBASE REST (TELEMETRIA + MENSAGENS DA SALA) =======
     async function pushPilotToCloud(force = false) {
       if (!flight.active || !flight.lastPos || !config.pilotRoomPin || config.pilotRoomPin.length !== 4) return;
       const now = Date.now();
@@ -779,7 +757,6 @@
       } catch (e) {}
     }
 
-    // ======= SMS =======
     function buildSmsMessage(isTest = false) {
       const name = config.pilotName || 'Piloto';
       if (isTest) return `TESTE UP RESGATE: ${name} conectado na sala ${config.pilotRoomPin || '----'}. Bat: ${flight.batteryPct}%`;
@@ -811,7 +788,6 @@
     }
     async function sendManualSMS() { await dispatchSMS(buildSmsMessage(false)); }
 
-    // ======= VOO & GPS (PILOTO) =======
     async function startFlight() {
       saveConfig();
       if (config.pilotRoomPin.length !== 4) return toast('Digite a senha de 4 dígitos da sala!');
@@ -898,7 +874,6 @@
       lastPocketTap = now;
     }
 
-    // ======= MAPA INTERATIVO =======
     function initLiveMap() {
       if (typeof L === 'undefined') { setMapView('radar'); return; }
       if (!map) {
@@ -958,7 +933,6 @@
       map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 15 });
     }
 
-    // ======= UP RESGATE =======
     function openResgateScreen() {
       showScreen('screenResgate');
       if (config.resgateRoomPin && config.resgateRoomPin.length === 4) joinResgateRoom(true);
