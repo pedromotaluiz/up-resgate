@@ -30,6 +30,45 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Aplicar ícone personalizado do app
+        run: |
+          python3 -m pip install pillow
+          python3 - << 'EOF'
+          import os, shutil
+          from PIL import Image
+
+          src = None
+          for name in ["icon.png", "icon.jpg", "icon.jpeg", "icon.webp"]:
+              if os.path.exists(name):
+                  src = name
+                  break
+
+          if src:
+              img = Image.open(src).convert("RGBA")
+              # Remove ícone adaptativo padrão para usar o ícone personalizado sem cortes
+              anydpi = "android/app/src/main/res/mipmap-anydpi-v26"
+              if os.path.exists(anydpi):
+                  shutil.rmtree(anydpi)
+
+              sizes = {
+                  "mipmap-mdpi": 48,
+                  "mipmap-hdpi": 72,
+                  "mipmap-xhdpi": 96,
+                  "mipmap-xxhdpi": 144,
+                  "mipmap-xxxhdpi": 192,
+              }
+              for folder, size in sizes.items():
+                  out_dir = f"android/app/src/main/res/{folder}"
+                  os.makedirs(out_dir, exist_ok=True)
+                  resized = img.resize((size, size), Image.Resampling.LANCZOS)
+                  resized.save(f"{out_dir}/ic_launcher.png")
+                  resized.save(f"{out_dir}/ic_launcher_round.png")
+                  resized.save(f"{out_dir}/ic_launcher_foreground.png")
+              print(f"Ícone aplicado com sucesso a partir de {src}")
+          else:
+              print("Nenhum arquivo icon.png/icon.jpg encontrado; mantendo ícone padrão.")
+          EOF
+
       - name: Criar plugin nativo de SMS automático (UpSmsPlugin.java)
         run: |
           PKG_DIR="android/app/src/main/java/com/up/resgate"
