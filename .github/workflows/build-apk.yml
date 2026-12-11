@@ -1,0 +1,161 @@
+name: Compilar APK - UP Piloto & Resgate
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Instalar dependências e gerar projeto Android
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Criar plugin nativo de SMS automático (UpSmsPlugin.java)
+        run: |
+          PKG_DIR="android/app/src/main/java/com/up/resgate"
+          mkdir -p "$PKG_DIR"
+
+          cat << 'EOF' > "$PKG_DIR/UpSmsPlugin.java"
+          package com.up.resgate;
+
+          import android.Manifest;
+          import android.os.Build;
+          import android.telephony.SmsManager;
+          import com.getcapacitor.JSObject;
+          import com.getcapacitor.PermissionState;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+          import com.getcapacitor.annotation.Permission;
+          import com.getcapacitor.annotation.PermissionCallback;
+          import java.util.ArrayList;
+
+          @CapacitorPlugin(
+              name = "UpSms",
+              permissions = {
+                  @Permission(alias = "sms", strings = { Manifest.permission.SEND_SMS })
+              }
+          )
+          public class UpSmsPlugin extends Plugin {
+
+              @PluginMethod
+              public void send(PluginCall call) {
+                  if (getPermissionState("sms") != PermissionState.GRANTED) {
+                      requestPermissionForAlias("sms", call, "smsPermsCallback");
+                  } else {
+                      executeSend(call);
+                  }
+              }
+
+              @PermissionCallback
+              private void smsPermsCallback(PluginCall call) {
+                  if (getPermissionState("sms") == PermissionState.GRANTED) {
+                      executeSend(call);
+                  } else {
+                      call.reject("Permissão de SMS negada pelo usuário.");
+                  }
+              }
+
+              private void executeSend(PluginCall call) {
+                  String phone = call.getString("phone");
+                  String message = call.getString("message");
+
+                  if (phone == null || phone.isEmpty() || message == null || message.isEmpty()) {
+                      call.reject("Telefone ou mensagem vazios.");
+                      return;
+                  }
+
+                  try {
+                      SmsManager smsManager = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+                          ? getContext().getSystemService(SmsManager.class)
+                          : SmsManager.getDefault();
+
+                      ArrayList<String> parts = smsManager.divideMessage(message);
+                      if (parts.size() > 1) {
+                          smsManager.sendMultipartTextMessage(phone, null, parts, null, null);
+                      } else {
+                          smsManager.sendTextMessage(phone, null, message, null, null);
+                      }
+
+                      JSObject ret = new JSObject();
+                      ret.put("ok", true);
+                      call.resolve(ret);
+                  } catch (Exception e) {
+                      call.reject("Erro ao enviar SMS: " + e.getMessage());
+                  }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > "$PKG_DIR/MainActivity.java"
+          package com.up.resgate;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(UpSmsPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          EOF
+
+      - name: Injetar permissões de GPS 2º plano e SMS no AndroidManifest.xml
+        run: |
+          python3 - << 'EOF'
+          path = "android/app/src/main/AndroidManifest.xml"
+          with open(path, "r", encoding="utf-8") as f:
+              xml = f.read()
+
+          perms = """
+              <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+              <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+              <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+              <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+              <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+              <uses-permission android:name="android.permission.SEND_SMS" />
+              <uses-permission android:name="android.permission.WAKE_LOCK" />
+              <uses-feature android:name="android.hardware.telephony" android:required="false" />
+          """
+
+          if "SEND_SMS" not in xml:
+              xml = xml.replace("<application", perms + "\n    <application", 1)
+
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(xml)
+          EOF
+
+      - name: Compilar APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Disponibilizar APK para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: UP-Piloto-Resgate-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
