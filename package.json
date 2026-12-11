@@ -1,0 +1,11 @@
+{
+  "name": "up-piloto-resgate",
+  "version": "1.0.0",
+  "description": "UP Piloto & UP Resgate - Rastreio Offline e SMS",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor-community/background-geolocation": "^1.2.26"
+  }
+}
