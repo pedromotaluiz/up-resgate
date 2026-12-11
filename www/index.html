@@ -19,135 +19,66 @@
       --amber: #ffab00;
       --red: #ff1744;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
+      min-height: 100vh; overflow-x: hidden;
     }
-
     .screen { display: none; padding: 16px; max-width: 600px; margin: 0 auto; padding-bottom: 40px; }
     .screen.active { display: block; }
-
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
-
-    .brand {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-    }
+    .brand { font-size: 22px; font-weight: 900; letter-spacing: 0.5px; }
     .brand span { color: var(--green); }
-
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 999px; font-size: 13px; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
     }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
     .dot.offline { background: var(--amber); }
     .dot.alert { background: var(--red); }
-
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
     }
-
     .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-      margin: 0 0 12px 0;
+      font-size: 15px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--muted); margin: 0 0 12px 0;
     }
-
-    label {
-      display: block;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
+    label { display: block; font-size: 15px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     input[type="text"], input[type="tel"], input[type="number"], select, textarea {
-      width: 100%;
-      background: #000000;
-      color: #ffffff;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      outline: none;
+      width: 100%; background: #000; color: #fff; border: 2px solid var(--border);
+      border-radius: 12px; padding: 14px; font-size: 18px; font-weight: 700;
+      margin-bottom: 12px; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--green); }
-
+    .pin-input {
+      font-size: 34px !important; text-align: center; letter-spacing: 12px;
+      color: var(--green) !important; font-family: monospace;
+    }
     .btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 18px 16px;
-      font-size: 20px;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-decoration: none;
-      transition: transform 0.08s ease;
+      width: 100%; border: none; border-radius: 14px; padding: 18px 16px;
+      font-size: 20px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      text-decoration: none; transition: transform 0.08s ease;
     }
     .btn:active { transform: scale(0.98); }
-
-    .btn-green { background: var(--green); color: #000000; }
-    .btn-blue { background: var(--blue); color: #ffffff; }
-    .btn-amber { background: var(--amber); color: #000000; }
-    .btn-red { background: var(--red); color: #ffffff; }
-    .btn-dark { background: var(--surface-2); color: #ffffff; border: 2px solid var(--border); }
+    .btn-green { background: var(--green); color: #000; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-amber { background: var(--amber); color: #000; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-dark { background: var(--surface-2); color: #fff; border: 2px solid var(--border); }
     .btn-sm { padding: 12px 14px; font-size: 16px; }
-
     .row { display: flex; gap: 10px; }
     .row > * { flex: 1; }
-
-    /* Tela Inicial */
     .hero-btn {
-      min-height: 110px;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      padding: 20px;
-      margin-bottom: 14px;
-      border: 2px solid var(--border);
-      background: var(--surface);
-      color: #ffffff;
+      min-height: 110px; flex-direction: column; align-items: flex-start; text-align: left;
+      padding: 20px; margin-bottom: 14px; border: 2px solid var(--border);
+      background: var(--surface); color: #fff;
     }
     .hero-btn .title { font-size: 26px; font-weight: 900; }
     .hero-btn .sub { font-size: 15px; font-weight: 600; color: var(--muted); margin-top: 4px; }
@@ -155,132 +86,62 @@
     .hero-btn.piloto .title { color: var(--green); }
     .hero-btn.resgate { border-color: var(--blue); }
     .hero-btn.resgate .title { color: var(--blue); }
-
-    /* Contatos */
     .contact-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      background: #000000;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px; border: 1px solid var(--border); border-radius: 12px;
+      margin-bottom: 8px; background: #000;
     }
     .contact-left { display: flex; align-items: center; gap: 12px; flex: 1; }
     .contact-left input[type="checkbox"] { width: 26px; height: 26px; accent-color: var(--green); }
     .contact-name { font-size: 18px; font-weight: 800; }
     .contact-phone { font-size: 15px; color: var(--muted); }
     .btn-del {
-      background: #220a0e;
-      color: var(--red);
-      border: 1px solid var(--red);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-weight: 800;
-      font-size: 14px;
+      background: #220a0e; color: var(--red); border: 1px solid var(--red);
+      border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 14px;
     }
-
-    /* Telemetria Gigante em Voo */
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .telemetry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .metric-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; text-align: center;
     }
     .metric-label { font-size: 14px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
-    .metric-value {
-      font-size: 46px;
-      font-weight: 900;
-      line-height: 1.05;
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
-    }
+    .metric-value { font-size: 46px; font-weight: 900; line-height: 1.05; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .metric-unit { font-size: 16px; color: var(--muted); font-weight: 700; }
-
-    .status-btn {
-      min-height: 82px;
-      font-size: 24px;
-      margin-bottom: 12px;
-      border: 3px solid transparent;
-    }
-    .status-btn.selected { box-shadow: 0 0 0 3px #ffffff; }
-
+    .status-btn { min-height: 82px; font-size: 24px; margin-bottom: 12px; border: 3px solid transparent; }
+    .status-btn.selected { box-shadow: 0 0 0 3px #fff; }
     .coord-box {
-      font-family: monospace;
-      font-size: 18px;
-      font-weight: 800;
-      text-align: center;
-      padding: 12px;
-      background: #000;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--green);
-      margin-bottom: 12px;
+      font-family: monospace; font-size: 17px; font-weight: 800; text-align: center;
+      padding: 12px; background: #000; border: 1px solid var(--border);
+      border-radius: 12px; color: var(--green); margin-bottom: 12px;
     }
-
-    /* Modo Bolso (OLED Preto Total) */
     #pocketOverlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #000000;
-      z-index: 9999;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
+      display: none; position: fixed; inset: 0; background: #000; z-index: 9999;
+      flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
     }
     #pocketOverlay.active { display: flex; }
-    .pocket-hint { color: #333333; font-size: 18px; font-weight: 800; margin-top: 16px; }
+    .pocket-hint { color: #333; font-size: 18px; font-weight: 800; margin-top: 16px; }
     .pocket-status { color: #1b5e20; font-size: 22px; font-weight: 900; }
-
-    /* Radar Offline Resgate */
     #radarCanvas {
-      width: 100%;
-      height: 300px;
-      background: #000000;
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      display: block;
-      margin-bottom: 12px;
+      width: 100%; height: 300px; background: #000; border: 2px solid var(--border);
+      border-radius: 16px; display: block; margin-bottom: 12px;
     }
-
     .pilot-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
     }
     .pilot-card.status-pousei { border-color: var(--green); }
     .pilot-card.status-alerta { border-color: var(--red); }
-
+    .pin-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #061a2e; border: 2px solid var(--blue); border-radius: 14px;
+      padding: 12px 16px; margin-bottom: 12px;
+    }
+    .pin-code { font-family: monospace; font-size: 32px; font-weight: 900; letter-spacing: 6px; color: var(--green); }
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1f2937;
-      color: #ffffff;
-      border: 2px solid var(--green);
-      padding: 14px 20px;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 800;
-      z-index: 10000;
-      display: none;
-      max-width: 90%;
-      text-align: center;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #1f2937; color: #fff; border: 2px solid var(--green);
+      padding: 14px 20px; border-radius: 14px; font-size: 16px; font-weight: 800;
+      z-index: 10000; display: none; max-width: 90%; text-align: center;
     }
   </style>
 </head>
@@ -290,43 +151,46 @@
   <section id="screenHome" class="screen active">
     <div class="topbar">
       <div class="brand">UP <span>RESGATE</span></div>
-      <div class="badge" id="netBadge"><span class="dot" id="netDot"></span><span id="netText">OFFLINE OK</span></div>
+      <div class="badge"><span class="dot" id="netDot"></span><span id="netText">ONLINE</span></div>
     </div>
 
     <button class="btn hero-btn piloto" onclick="showScreen('screenPreFlight')">
       <span class="title">🪂 UP PILOTO</span>
-      <span class="sub">Configurar SMS, gravar voo offline e rastrear no bolso</span>
+      <span class="sub">Entrar na sala de 4 dígitos, rastreio ao vivo + SMS offline</span>
     </button>
 
-    <button class="btn hero-btn resgate" onclick="showScreen('screenResgate')">
+    <button class="btn hero-btn resgate" onclick="openResgateScreen()">
       <span class="title">🚐 UP RESGATE</span>
-      <span class="sub">Radar offline, colar SMS do piloto e abrir rota no GPS</span>
+      <span class="sub">Criar sala de 4 dígitos e acompanhar todos os pilotos ao vivo</span>
     </button>
 
     <div class="card">
       <p class="card-title">Status do Sistema</p>
       <div style="font-size:16px; line-height:1.6; color:var(--muted);">
         • Modo: <strong style="color:#fff" id="runtimeMode">Verificando...</strong><br>
-        • Pontos salvos na fila offline: <strong style="color:var(--green)" id="queueCountHome">0</strong>
+        • Nuvem: <strong style="color:var(--green)">Firebase Conectado</strong><br>
+        • Fila offline: <strong style="color:var(--green)" id="queueCountHome">0</strong> pontos
       </div>
     </div>
   </section>
 
-  <!-- TELA 2: PRÉ-VOO (CONFIGURAÇÃO SMS) -->
+  <!-- TELA 2: PRÉ-VOO (PILOTO) -->
   <section id="screenPreFlight" class="screen">
     <div class="topbar">
       <button class="btn btn-dark btn-sm" style="width:auto;" onclick="showScreen('screenHome')">← Voltar</button>
       <div class="brand">PRÉ-VOO</div>
     </div>
 
-    <div class="card">
-      <p class="card-title">1. Identificação do Piloto</p>
+    <div class="card" style="border-color:var(--green);">
+      <p class="card-title">1. Sala Particular do Resgate (4 Dígitos)</p>
+      <label for="pilotRoomPin">Digite a senha enviada pelo resgateiro</label>
+      <input type="tel" id="pilotRoomPin" class="pin-input" maxlength="4" placeholder="0000" />
       <label for="pilotName">Seu Nome</label>
       <input type="text" id="pilotName" placeholder="Ex: Pedro" />
     </div>
 
     <div class="card">
-      <p class="card-title">2. Contatos que receberão o SMS</p>
+      <p class="card-title">2. Contatos de SMS (Plano B sem sinal)</p>
       <div id="contactsList"></div>
       <div class="row" style="margin-top:8px;">
         <input type="text" id="newContactName" placeholder="Nome (ex: Resgate)" style="margin-bottom:8px;" />
@@ -341,7 +205,6 @@
         <input type="checkbox" id="smsEnabled" style="width:26px; height:26px; accent-color:var(--green);" checked />
         Ativar envio automático de SMS
       </label>
-
       <label for="smsInterval">Intervalo de envio</label>
       <select id="smsInterval">
         <option value="30">A cada 30 minutos</option>
@@ -349,13 +212,11 @@
         <option value="120">De 2 em 2 horas</option>
         <option value="180">De 3 em 3 horas</option>
       </select>
-
       <label for="smsMode">Quando disparar</label>
       <select id="smsMode">
         <option value="always" selected>Sempre no intervalo escolhido</option>
         <option value="offline_only">Somente se estiver sem internet</option>
       </select>
-
       <button class="btn btn-amber btn-sm" onclick="sendTestSMS()">✉️ Enviar SMS de Teste Agora</button>
     </div>
 
@@ -364,7 +225,7 @@
     </button>
   </section>
 
-  <!-- TELA 3: EM VOO (LETRAS GIGANTES + MODO BOLSO) -->
+  <!-- TELA 3: EM VOO (PILOTO) -->
   <section id="screenFlight" class="screen">
     <div class="topbar">
       <div class="brand" id="flightPilotLabel">UP <span>PILOTO</span></div>
@@ -388,9 +249,9 @@
         <div class="metric-unit">min:seg</div>
       </div>
       <div class="metric-box">
-        <div class="metric-label">Fila Offline</div>
-        <div class="metric-value" id="valQueue" style="font-size:34px; color:var(--green);">0</div>
-        <div class="metric-unit">pontos</div>
+        <div class="metric-label">Sala / Nuvem</div>
+        <div class="metric-value" id="valRoomBadge" style="font-size:34px; color:var(--green);">----</div>
+        <div class="metric-unit" id="valCloudStatus">aguardando</div>
       </div>
     </div>
 
@@ -400,7 +261,7 @@
       🪂 VOANDO
     </button>
     <button class="btn btn-green status-btn" id="btnStPousei" onclick="setFlightStatus('POUSEI BEM', true)">
-      ✅ POUSEI BEM (Enviar SMS)
+      ✅ POUSEI BEM (Nuvem + SMS)
     </button>
     <button class="btn btn-red status-btn" id="btnStAlerta" onclick="setFlightStatus('ATENCAO / AJUDA', true)">
       ⚠️ ATENÇÃO / LOCAL DIFÍCIL
@@ -416,31 +277,56 @@
     </button>
   </section>
 
-  <!-- TELA 4: UP RESGATE (RADAR OFFLINE + COLAR SMS) -->
+  <!-- TELA 4: UP RESGATE (SALA 4 DÍGITOS + RADAR AO VIVO) -->
   <section id="screenResgate" class="screen">
     <div class="topbar">
-      <button class="btn btn-dark btn-sm" style="width:auto;" onclick="showScreen('screenHome')">← Voltar</button>
+      <button class="btn btn-dark btn-sm" style="width:auto;" onclick="closeResgateScreen()">← Voltar</button>
       <div class="brand">UP <span style="color:var(--blue)">RESGATE</span></div>
     </div>
 
-    <canvas id="radarCanvas" width="560" height="300"></canvas>
-
-    <div class="row" style="margin-bottom:14px;">
-      <button class="btn btn-dark btn-sm" onclick="changeRadarZoom(0.5)">🔍 Zoom +</button>
-      <button class="btn btn-dark btn-sm" onclick="changeRadarZoom(2)">🔎 Zoom -</button>
-      <button class="btn btn-blue btn-sm" onclick="locateResgate()">📍 Meu GPS</button>
+    <!-- Setup da Sala -->
+    <div class="card" id="resgateSetupCard" style="border-color:var(--blue);">
+      <p class="card-title">Sala Particular de Resgate</p>
+      <label for="resgatePinInput">Senha de 4 dígitos (gere ou digite uma)</label>
+      <input type="tel" id="resgatePinInput" class="pin-input" maxlength="4" placeholder="1234" />
+      <div class="row">
+        <button class="btn btn-dark btn-sm" onclick="generateRandomPin()">🎲 Gerar Senha</button>
+        <button class="btn btn-blue btn-sm" onclick="joinResgateRoom()">🔓 Abrir Sala</button>
+      </div>
     </div>
 
-    <div class="card">
-      <p class="card-title">Colar SMS Recebido do Piloto</p>
-      <textarea id="smsPasteInput" rows="3" placeholder="Cole aqui o SMS recebido (ex: RESGATE: Pedro | POUSEI BEM | Alt: 420m | https://maps.google.com/?q=-29.321,-49.723)"></textarea>
-      <button class="btn btn-green btn-sm" onclick="parsePastedSMS()">➕ Plotar Piloto no Radar</button>
-    </div>
+    <!-- Painel da Sala Ativa -->
+    <div id="resgateActivePanel" style="display:none;">
+      <div class="pin-banner">
+        <div>
+          <div style="font-size:13px; color:var(--muted); font-weight:800;">SENHA DA SALA AO VIVO</div>
+          <div class="pin-code" id="activePinDisplay">----</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <button class="btn btn-green btn-sm" style="padding:8px 12px;" onclick="copyRoomInvite()">📋 Copiar p/ Zap</button>
+          <button class="btn btn-dark btn-sm" style="padding:6px 12px; font-size:13px;" onclick="leaveResgateRoom()">Trocar Sala</button>
+        </div>
+      </div>
 
-    <div id="resgatePilotsList"></div>
+      <canvas id="radarCanvas" width="560" height="300"></canvas>
+
+      <div class="row" style="margin-bottom:14px;">
+        <button class="btn btn-dark btn-sm" onclick="changeRadarZoom(0.5)">🔍 Zoom +</button>
+        <button class="btn btn-dark btn-sm" onclick="changeRadarZoom(2)">🔎 Zoom -</button>
+        <button class="btn btn-blue btn-sm" onclick="locateResgate()">📍 Meu GPS</button>
+      </div>
+
+      <div id="resgatePilotsList"></div>
+
+      <div class="card" style="margin-top:14px;">
+        <p class="card-title">Plano B: Colar SMS de Piloto sem Internet</p>
+        <textarea id="smsPasteInput" rows="2" placeholder="Cole o SMS aqui para plotar no radar..."></textarea>
+        <button class="btn btn-dark btn-sm" onclick="parsePastedSMS()">➕ Plotar SMS no Radar</button>
+      </div>
+    </div>
   </section>
 
-  <!-- OVERLAY MODO BOLSO (TELA PRETA OLED) -->
+  <!-- OVERLAY MODO BOLSO -->
   <div id="pocketOverlay" onclick="handlePocketTap()">
     <div class="pocket-status">● RASTREIO ATIVO NO BOLSO</div>
     <div class="pocket-hint">Toque 2 vezes rápido para acender a tela</div>
@@ -449,12 +335,13 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // ======= ESTADO & ARMAZENAMENTO =======
-    const STORAGE_KEY = 'up_resgate_config_v1';
-    const PILOTS_KEY = 'up_resgate_pilots_v1';
+    const FIREBASE_URL = 'https://up-resgate-default-rtdb.firebaseio.com';
+    const STORAGE_KEY = 'up_resgate_config_v2';
 
     let config = {
       pilotName: 'Pedro',
+      pilotRoomPin: '',
+      resgateRoomPin: '',
       contacts: [],
       smsEnabled: true,
       smsIntervalMin: 60,
@@ -468,12 +355,15 @@
       watchId: null,
       smsTimerId: null,
       nextSmsAt: null,
+      lastCloudSync: 0,
       batteryPct: '--'
     };
 
     let resgatePos = null;
     let radarRangeKm = 20;
     let resgatePilots = [];
+    let smsPilots = [];
+    let resgatePollId = null;
     let db = null;
     let lastPocketTap = 0;
 
@@ -486,10 +376,7 @@
           d.createObjectStore('points', { keyPath: 'id', autoIncrement: true });
         }
       };
-      req.onsuccess = (e) => {
-        db = e.target.result;
-        updateQueueCount();
-      };
+      req.onsuccess = (e) => { db = e.target.result; updateQueueCount(); };
     }
 
     function savePointOffline(point) {
@@ -504,9 +391,7 @@
       const tx = db.transaction('points', 'readonly');
       const req = tx.objectStore('points').count();
       req.onsuccess = () => {
-        const c = req.result || 0;
-        document.getElementById('valQueue').textContent = c;
-        document.getElementById('queueCountHome').textContent = c;
+        document.getElementById('queueCountHome').textContent = req.result || 0;
       };
     }
 
@@ -522,7 +407,10 @@
     function showScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-      if (id === 'screenResgate') drawRadar();
+    }
+
+    function sanitizeId(name) {
+      return (name || 'piloto').toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 24) || 'piloto';
     }
 
     function loadConfig() {
@@ -530,21 +418,18 @@
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (saved) config = { ...config, ...saved };
       } catch (e) {}
-      try {
-        const sp = JSON.parse(localStorage.getItem(PILOTS_KEY));
-        if (Array.isArray(sp)) resgatePilots = sp;
-      } catch (e) {}
-
       document.getElementById('pilotName').value = config.pilotName || '';
+      document.getElementById('pilotRoomPin').value = config.pilotRoomPin || '';
+      document.getElementById('resgatePinInput').value = config.resgateRoomPin || '';
       document.getElementById('smsEnabled').checked = !!config.smsEnabled;
       document.getElementById('smsInterval').value = String(config.smsIntervalMin || 60);
       document.getElementById('smsMode').value = config.smsMode || 'always';
       renderContacts();
-      renderResgatePilots();
     }
 
     function saveConfig() {
       config.pilotName = document.getElementById('pilotName').value.trim() || 'Piloto';
+      config.pilotRoomPin = document.getElementById('pilotRoomPin').value.replace(/\D/g, '').slice(0, 4);
       config.smsEnabled = document.getElementById('smsEnabled').checked;
       config.smsIntervalMin = parseInt(document.getElementById('smsInterval').value, 10) || 60;
       config.smsMode = document.getElementById('smsMode').value;
@@ -589,27 +474,67 @@
       renderContacts();
     }
 
-    function toggleContact(idx, checked) {
-      config.contacts[idx].selected = checked;
-      saveConfig();
+    function toggleContact(idx, checked) { config.contacts[idx].selected = checked; saveConfig(); }
+    function removeContact(idx) { config.contacts.splice(idx, 1); saveConfig(); renderContacts(); }
+    function getSelectedContacts() { return config.contacts.filter(c => c.selected); }
+
+    // ======= FIREBASE REST (SALA 4 DÍGITOS) =======
+    async function pushPilotToCloud(force = false) {
+      if (!flight.active || !flight.lastPos || !config.pilotRoomPin || config.pilotRoomPin.length !== 4) return;
+      const now = Date.now();
+      if (!force && (now - flight.lastCloudSync < 8000)) return;
+      flight.lastCloudSync = now;
+
+      const pilotId = sanitizeId(config.pilotName);
+      const payload = {
+        name: config.pilotName,
+        status: flight.status,
+        lat: flight.lastPos.lat,
+        lng: flight.lastPos.lng,
+        alt: Math.round(flight.lastPos.alt || 0),
+        speed: Math.round(flight.lastPos.speed || 0),
+        battery: flight.batteryPct,
+        updatedAt: now
+      };
+
+      try {
+        const res = await fetch(`${FIREBASE_URL}/salas/${config.pilotRoomPin}/pilotos/${pilotId}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById('valCloudStatus').textContent = res.ok ? 'ao vivo OK' : 'erro nuvem';
+      } catch (e) {
+        document.getElementById('valCloudStatus').textContent = 'offline';
+      }
     }
 
-    function removeContact(idx) {
-      config.contacts.splice(idx, 1);
-      saveConfig();
-      renderContacts();
-    }
-
-    function getSelectedContacts() {
-      return config.contacts.filter(c => c.selected);
+    async function fetchRoomPilots() {
+      const pin = config.resgateRoomPin;
+      if (!pin || pin.length !== 4) return;
+      try {
+        const res = await fetch(`${FIREBASE_URL}/salas/${pin}/pilotos.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = [];
+        if (data && typeof data === 'object') {
+          Object.values(data).forEach(p => {
+            if (p && typeof p.lat === 'number' && typeof p.lng === 'number') {
+              list.push(p);
+            }
+          });
+        }
+        // Junta pilotos da nuvem + eventuais pilotos colados por SMS
+        resgatePilots = [...list, ...smsPilots];
+        renderResgatePilots();
+        drawRadar();
+      } catch (e) {}
     }
 
     // ======= SMS =======
     function buildSmsMessage(isTest = false) {
       const name = config.pilotName || 'Piloto';
-      if (isTest) {
-        return `TESTE UP RESGATE: ${name} conectado e pronto para voo. Bat: ${flight.batteryPct}%`;
-      }
+      if (isTest) return `TESTE UP RESGATE: ${name} conectado na sala ${config.pilotRoomPin || '----'}. Bat: ${flight.batteryPct}%`;
       const lat = flight.lastPos ? flight.lastPos.lat.toFixed(5) : '0.00000';
       const lng = flight.lastPos ? flight.lastPos.lng.toFixed(5) : '0.00000';
       const alt = flight.lastPos ? Math.round(flight.lastPos.alt || 0) : 0;
@@ -618,10 +543,7 @@
 
     async function dispatchSMS(message) {
       const targets = getSelectedContacts();
-      if (!targets.length) {
-        toast('Nenhum contato marcado para SMS.');
-        return false;
-      }
+      if (!targets.length) { toast('Nenhum contato marcado para SMS.'); return false; }
       let okCount = 0;
       for (const c of targets) {
         try {
@@ -633,35 +555,33 @@
           toast('Erro SMS (' + c.name + '): ' + (err.message || err));
         }
       }
-      if (okCount > 0) {
-        toast(`SMS enviado para ${okCount} contato(s)!`);
-        return true;
-      }
+      if (okCount > 0) { toast(`SMS enviado para ${okCount} contato(s)!`); return true; }
       return false;
     }
 
     async function sendTestSMS() {
       saveConfig();
-      if (!getSelectedContacts().length) {
-        return toast('Cadastre e marque ao menos 1 contato antes de testar.');
-      }
+      if (!getSelectedContacts().length) return toast('Cadastre e marque ao menos 1 contato.');
       await dispatchSMS(buildSmsMessage(true));
     }
 
-    async function sendManualSMS() {
-      await dispatchSMS(buildSmsMessage(false));
-    }
+    async function sendManualSMS() { await dispatchSMS(buildSmsMessage(false)); }
 
-    // ======= VOO & GPS =======
+    // ======= VOO & GPS (PILOTO) =======
     async function startFlight() {
       saveConfig();
+      if (config.pilotRoomPin.length !== 4) {
+        return toast('Digite a senha de 4 dígitos da sala do resgate!');
+      }
       if (config.smsEnabled && !getSelectedContacts().length) {
-        return toast('Atenção: marque ao menos 1 contato de SMS ou desative o SMS.');
+        return toast('Marque ao menos 1 contato de SMS ou desative o SMS.');
       }
 
       flight.active = true;
       flight.status = 'VOANDO';
       document.getElementById('flightPilotLabel').innerHTML = `UP <span>${config.pilotName}</span>`;
+      document.getElementById('valRoomBadge').textContent = config.pilotRoomPin;
+      document.getElementById('valCloudStatus').textContent = 'conectando...';
       showScreen('screenFlight');
 
       const onLoc = (pos) => {
@@ -672,17 +592,14 @@
         document.getElementById('valSpeed').textContent = Math.round(pos.speed || 0);
         document.getElementById('valCoords').textContent = `${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)}`;
         savePointOffline({ ...pos, status: flight.status });
+        pushPilotToCloud(false);
       };
 
-      // Tenta GPS nativo em 2º plano (APK)
       let startedNative = false;
       if (window.NativeBridge && window.NativeBridge.isNative) {
-        try {
-          startedNative = await window.NativeBridge.startBackgroundGPS(onLoc);
-        } catch (e) {}
+        try { startedNative = await window.NativeBridge.startBackgroundGPS(onLoc); } catch (e) {}
       }
 
-      // Fallback navegador
       if (!startedNative && navigator.geolocation) {
         flight.watchId = navigator.geolocation.watchPosition(
           (p) => onLoc({
@@ -700,7 +617,6 @@
         );
       }
 
-      // Relógio do SMS automático
       if (config.smsEnabled) {
         scheduleNextSms();
         flight.smsTimerId = setInterval(tickSmsClock, 1000);
@@ -709,9 +625,7 @@
       }
     }
 
-    function scheduleNextSms() {
-      flight.nextSmsAt = Date.now() + (config.smsIntervalMin * 60 * 1000);
-    }
+    function scheduleNextSms() { flight.nextSmsAt = Date.now() + (config.smsIntervalMin * 60 * 1000); }
 
     function tickSmsClock() {
       if (!flight.active || !config.smsEnabled || !flight.nextSmsAt) return;
@@ -733,51 +647,85 @@
       document.getElementById('btnStVoando').classList.toggle('selected', st === 'VOANDO');
       document.getElementById('btnStPousei').classList.toggle('selected', st === 'POUSEI BEM');
       document.getElementById('btnStAlerta').classList.toggle('selected', st.startsWith('ATENCAO'));
-      if (sendSmsNow) {
-        await dispatchSMS(buildSmsMessage(false));
-      } else {
-        toast('Status atualizado: ' + st);
-      }
+      await pushPilotToCloud(true);
+      if (sendSmsNow) await dispatchSMS(buildSmsMessage(false));
+      else toast('Status atualizado: ' + st);
     }
 
     async function stopFlight() {
       flight.active = false;
-      if (flight.watchId !== null) {
-        navigator.geolocation.clearWatch(flight.watchId);
-        flight.watchId = null;
-      }
+      if (flight.watchId !== null) { navigator.geolocation.clearWatch(flight.watchId); flight.watchId = null; }
       if (window.NativeBridge && window.NativeBridge.isNative) {
         try { await window.NativeBridge.stopBackgroundGPS(); } catch (e) {}
       }
-      if (flight.smsTimerId) {
-        clearInterval(flight.smsTimerId);
-        flight.smsTimerId = null;
-      }
+      if (flight.smsTimerId) { clearInterval(flight.smsTimerId); flight.smsTimerId = null; }
       showScreen('screenHome');
       toast('Voo encerrado.');
     }
 
     // ======= MODO BOLSO =======
-    function openPocketMode() {
-      document.getElementById('pocketOverlay').classList.add('active');
-    }
+    function openPocketMode() { document.getElementById('pocketOverlay').classList.add('active'); }
     function handlePocketTap() {
       const now = Date.now();
-      if (now - lastPocketTap < 400) {
-        document.getElementById('pocketOverlay').classList.remove('active');
-      }
+      if (now - lastPocketTap < 400) document.getElementById('pocketOverlay').classList.remove('active');
       lastPocketTap = now;
     }
 
-    // ======= UP RESGATE (RADAR OFFLINE + COLAR SMS) =======
+    // ======= UP RESGATE (SALA 4 DÍGITOS + RADAR) =======
+    function openResgateScreen() {
+      showScreen('screenResgate');
+      if (config.resgateRoomPin && config.resgateRoomPin.length === 4) {
+        joinResgateRoom(true);
+      }
+    }
+
+    function closeResgateScreen() {
+      if (resgatePollId) { clearInterval(resgatePollId); resgatePollId = null; }
+      showScreen('screenHome');
+    }
+
+    function generateRandomPin() {
+      const pin = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('resgatePinInput').value = pin;
+    }
+
+    function joinResgateRoom(silent = false) {
+      const pin = document.getElementById('resgatePinInput').value.replace(/\D/g, '').slice(0, 4);
+      if (pin.length !== 4) return toast('Digite ou gere uma senha de 4 dígitos.');
+      config.resgateRoomPin = pin;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+
+      document.getElementById('activePinDisplay').textContent = pin;
+      document.getElementById('resgateSetupCard').style.display = 'none';
+      document.getElementById('resgateActivePanel').style.display = 'block';
+
+      if (resgatePollId) clearInterval(resgatePollId);
+      fetchRoomPilots();
+      resgatePollId = setInterval(fetchRoomPilots, 5000);
+      drawRadar();
+      if (!silent) toast(`Sala ${pin} aberta! Envie a senha aos pilotos.`);
+    }
+
+    function leaveResgateRoom() {
+      if (resgatePollId) { clearInterval(resgatePollId); resgatePollId = null; }
+      document.getElementById('resgateSetupCard').style.display = 'block';
+      document.getElementById('resgateActivePanel').style.display = 'none';
+    }
+
+    function copyRoomInvite() {
+      const pin = config.resgateRoomPin;
+      const text = `🚐 UP RESGATE ATIVO!\nSenha da sala de hoje: *${pin}*\nColoque essa senha no UP Piloto antes de decolar.`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => toast('Convite copiado! Cole no WhatsApp.'));
+      } else {
+        toast('Senha da sala: ' + pin);
+      }
+    }
+
     function locateResgate() {
       if (!navigator.geolocation) return toast('GPS indisponível.');
       navigator.geolocation.getCurrentPosition(
-        (p) => {
-          resgatePos = { lat: p.coords.latitude, lng: p.coords.longitude };
-          drawRadar();
-          toast('Posição do resgate atualizada!');
-        },
+        (p) => { resgatePos = { lat: p.coords.latitude, lng: p.coords.longitude }; drawRadar(); toast('Seu GPS atualizado!'); },
         () => toast('Não foi possível obter seu GPS.')
       );
     }
@@ -791,51 +739,51 @@
       const text = document.getElementById('smsPasteInput').value.trim();
       if (!text) return toast('Cole o texto do SMS primeiro.');
       const coordMatch = text.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
-      if (!coordMatch) return toast('Não encontrei coordenadas válidas nesse texto.');
-
-      const lat = parseFloat(coordMatch[1]);
-      const lng = parseFloat(coordMatch[2]);
+      if (!coordMatch) return toast('Não encontrei coordenadas válidas.');
       const nameMatch = text.match(/RESGATE:\s*([^|]+)/i);
       const statusMatch = text.match(/\|\s*(VOANDO|POUSEI BEM|ATENCAO[^|]*)/i);
       const altMatch = text.match(/Alt:\s*(\d+)m/i);
 
-      const pilot = {
-        name: nameMatch ? nameMatch[1].trim() : 'Piloto',
-        status: statusMatch ? statusMatch[1].trim() : 'LOCALIZADO',
+      smsPilots.unshift({
+        name: (nameMatch ? nameMatch[1].trim() : 'Piloto') + ' (SMS)',
+        status: statusMatch ? statusMatch[1].trim() : 'SMS',
         alt: altMatch ? altMatch[1] : '--',
-        lat,
-        lng,
-        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
-      };
-
-      const idx = resgatePilots.findIndex(p => p.name.toLowerCase() === pilot.name.toLowerCase());
-      if (idx >= 0) resgatePilots[idx] = pilot;
-      else resgatePilots.unshift(pilot);
-
-      localStorage.setItem(PILOTS_KEY, JSON.stringify(resgatePilots));
+        speed: '--',
+        battery: '--',
+        lat: parseFloat(coordMatch[1]),
+        lng: parseFloat(coordMatch[2]),
+        updatedAt: Date.now()
+      });
       document.getElementById('smsPasteInput').value = '';
-      renderResgatePilots();
-      drawRadar();
-      toast(`Piloto ${pilot.name} plotado no radar!`);
+      fetchRoomPilots();
+      toast('Piloto plotado no radar!');
+    }
+
+    function formatAgo(ts) {
+      if (!ts) return '--';
+      const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (sec < 60) return `há ${sec}s`;
+      return `há ${Math.floor(sec / 60)} min`;
     }
 
     function renderResgatePilots() {
       const box = document.getElementById('resgatePilotsList');
       if (!resgatePilots.length) {
-        box.innerHTML = '<div class="card" style="color:var(--muted); text-align:center;">Nenhum piloto plotado ainda. Cole um SMS acima.</div>';
+        box.innerHTML = `<div class="card" style="color:var(--muted); text-align:center;">Aguardando pilotos entrarem na sala <strong>${config.resgateRoomPin}</strong>...</div>`;
         return;
       }
       box.innerHTML = resgatePilots.map((p) => {
-        const cls = p.status.includes('POUSEI') ? 'status-pousei' : (p.status.includes('ATENCAO') ? 'status-alerta' : '');
+        const st = p.status || 'VOANDO';
+        const cls = st.includes('POUSEI') ? 'status-pousei' : (st.includes('ATENCAO') ? 'status-alerta' : '');
         return `
           <div class="pilot-card ${cls}">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
               <strong style="font-size:22px;">🪂 ${p.name}</strong>
-              <span class="badge">${p.status}</span>
+              <span class="badge">${st}</span>
             </div>
             <div style="color:var(--muted); font-size:15px; margin-bottom:12px;">
-              Alt: ${p.alt}m • Atualizado às ${p.time}<br>
-              Coord: ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}
+              Alt: ${p.alt}m • Vel: ${p.speed || 0} km/h • Bat: ${p.battery || '--'}%<br>
+              Sinal: <strong style="color:#fff">${formatAgo(p.updatedAt)}</strong> • ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}
             </div>
             <div class="row">
               <a class="btn btn-green btn-sm" href="https://maps.google.com/?q=${p.lat},${p.lng}" target="_blank">🗺️ Google Maps</a>
@@ -848,24 +796,18 @@
 
     function drawRadar() {
       const canvas = document.getElementById('radarCanvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const w = canvas.width, h = canvas.height;
       const cx = w / 2, cy = h / 2;
       const maxR = Math.min(cx, cy) - 18;
 
-      ctx.fillStyle = '#000000';
+      ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, w, h);
 
-      // Anéis de distância
       ctx.strokeStyle = '#1f2937';
       ctx.lineWidth = 1.5;
-      [0.33, 0.66, 1].forEach(f => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, maxR * f, 0, Math.PI * 2);
-        ctx.stroke();
-      });
-
-      // Eixos N/S/L/O
+      [0.33, 0.66, 1].forEach(f => { ctx.beginPath(); ctx.arc(cx, cy, maxR * f, 0, Math.PI * 2); ctx.stroke(); });
       ctx.beginPath();
       ctx.moveTo(cx - maxR, cy); ctx.lineTo(cx + maxR, cy);
       ctx.moveTo(cx, cy - maxR); ctx.lineTo(cx, cy + maxR);
@@ -876,15 +818,11 @@
       ctx.fillText('N', cx - 5, 16);
       ctx.fillText(`Raio: ${radarRangeKm} km`, 12, 22);
 
-      // Centro (Resgate ou primeiro piloto)
       const center = resgatePos || (resgatePilots[0] ? { lat: resgatePilots[0].lat, lng: resgatePilots[0].lng } : null);
       if (resgatePos) {
         ctx.fillStyle = '#2979ff';
-        ctx.beginPath();
-        ctx.arc(cx, cy, 7, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
       }
-
       if (!center) return;
 
       resgatePilots.forEach(p => {
@@ -893,12 +831,10 @@
         const px = cx + (dxKm / radarRangeKm) * maxR;
         const py = cy - (dyKm / radarRangeKm) * maxR;
 
-        ctx.fillStyle = p.status.includes('ATENCAO') ? '#ff1744' : '#00e676';
-        ctx.beginPath();
-        ctx.arc(px, py, 8, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = (p.status || '').includes('ATENCAO') ? '#ff1744' : '#00e676';
+        ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill();
 
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = '#fff';
         ctx.font = 'bold 15px sans-serif';
         ctx.fillText(p.name, px + 10, py + 5);
       });
@@ -907,7 +843,6 @@
     // ======= INICIALIZAÇÃO =======
     window.addEventListener('online', updateNetStatus);
     window.addEventListener('offline', updateNetStatus);
-
     if (navigator.getBattery) {
       navigator.getBattery().then(b => {
         const upd = () => { flight.batteryPct = Math.round(b.level * 100); };
@@ -915,12 +850,11 @@
         b.addEventListener('levelchange', upd);
       });
     }
-
     initDB();
     loadConfig();
     updateNetStatus();
     document.getElementById('runtimeMode').textContent =
-      (window.NativeBridge && window.NativeBridge.isNative) ? 'APK Android Nativo (GPS 2º plano + SMS)' : 'Navegador Web';
+      (window.NativeBridge && window.NativeBridge.isNative) ? 'APK Android Nativo' : 'Navegador Web';
   </script>
 </body>
 </html>
