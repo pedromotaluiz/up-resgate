@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>UP Piloto & UP Resgate</title>
+  <script src="native-bridge.js"></script>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0d0d0d;
+      --surface-2: #161616;
+      --border: #2a2a2a;
+      --text: #ffffff;
+      --muted: #9ca3af;
+      --green: #00e676;
+      --blue: #2979ff;
+      --amber: #ffab00;
+      --red: #ff1744;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .screen { display: none; padding: 16px; max-width: 600px; margin: 0 auto; padding-bottom: 40px; }
+    .screen.active { display: block; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+    .brand span { color: var(--green); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+    .dot.offline { background: var(--amber); }
+    .dot.alert { background: var(--red); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+
+    label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], input[type="tel"], input[type="number"], select, textarea {
+      width: 100%;
+      background: #000000;
+      color: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--green); }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 18px 16px;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-green { background: var(--green); color: #000000; }
+    .btn-blue { background: var(--blue); color: #ffffff; }
+    .btn-amber { background: var(--amber); color: #000000; }
+    .btn-red { background: var(--red); color: #ffffff; }
+    .btn-dark { background: var(--surface-2); color: #ffffff; border: 2px solid var(--border); }
+    .btn-sm { padding: 12px 14px; font-size: 16px; }
+
+    .row { display: flex; gap: 10px; }
+    .row > * { flex: 1; }
+
+    /* Tela Inicial */
+    .hero-btn {
+      min-height: 110px;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 20px;
+      margin-bottom: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: #ffffff;
+    }
+    .hero-btn .title { font-size: 26px; font-weight: 900; }
+    .hero-btn .sub { font-size: 15px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+    .hero-btn.piloto { border-color: var(--green); }
+    .hero-btn.piloto .title { color: var(--green); }
+    .hero-btn.resgate { border-color: var(--blue); }
+    .hero-btn.resgate .title { color: var(--blue); }
+
+    /* Contatos */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #000000;
+    }
+    .contact-left { display: flex; align-items: center; gap: 12px; flex: 1; }
+    .contact-left input[type="checkbox"] { width: 26px; height: 26px; accent-color: var(--green); }
+    .contact-name { font-size: 18px; font-weight: 800; }
+    .contact-phone { font-size: 15px; color: var(--muted); }
+    .btn-del {
+      background: #220a0e;
+      color: var(--red);
+      border: 1px solid var(--red);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    /* Telemetria Gigante em Voo */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .metric-label { font-size: 14px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .metric-value {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.05;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-unit { font-size: 16px; color: var(--muted); font-weight: 700; }
+
+    .status-btn {
+      min-height: 82px;
+      font-size: 24px;
+      margin-bottom: 12px;
+      border: 3px solid transparent;
+    }
+    .status-btn.selected { box-shadow: 0 0 0 3px #ffffff; }
+
+    .coord-box {
+      font-family: monospace;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      padding: 12px;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    /* Modo Bolso (OLED Preto Total) */
+    #pocketOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    #pocketOverlay.active { display: flex; }
+    .pocket-hint { color: #333333; font-size: 18px; font-weight: 800; margin-top: 16px; }
+    .pocket-status { color: #1b5e20; font-size: 22px; font-weight: 900; }
+
+    /* Radar Offline Resgate */
+    #radarCanvas {
+      width: 100%;
+      height: 300px;
+      background: #000000;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .pilot-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .pilot-card.status-pousei { border-color: var(--green); }
+    .pilot-card.status-alerta { border-color: var(--red); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #ffffff;
+      border: 2px solid var(--green);
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      z-index: 10000;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA 1: INÍCIO -->
+  <section id="screenHome" class="screen active">
+    <div class="topbar">
+      <div class="brand">UP <span>RESGATE</span></div>
+      <div class="badge" id="netBadge"><span class="dot" id="netDot"></span><span id="netText">OFFLINE OK</span></div>
+    </div>
+
+    <button class="btn hero-btn piloto" onclick="showScreen('screenPreFlight')">
+      <span class="title">🪂 UP PILOTO</span>
+      <span class="sub">Configurar SMS, gravar voo offline e rastrear no bolso</span>
+    </button>
+
+    <button class="btn hero-btn resgate" onclick="showScreen('screenResgate')">
+      <span class="title">🚐 UP RESGATE</span>
+      <span class="sub">Radar offline, colar SMS do piloto e abrir rota no GPS</span>
+    </button>
+
+    <div class="card">
+      <p class="card-title">Status do Sistema</p>
+      <div style="font-size:16px; line-height:1.6; color:var(--muted);">
+        • Modo: <strong style="color:#fff" id="runtimeMode">Verificando...</strong><br>
+        • Pontos salvos na fila offline: <strong style="color:var(--green)" id="queueCountHome">0</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 2: PRÉ-VOO (CONFIGURAÇÃO SMS) -->
+  <section id="screenPreFlight" class="screen">
+    <div class="topbar">
+      <button class="btn btn-dark btn-sm" style="width:auto;" onclick="showScreen('screenHome')">← Voltar</button>
+      <div class="brand">PRÉ-VOO</div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">1. Identificação do Piloto</p>
+      <label for="pilotName">Seu Nome</label>
+      <input type="text" id="pilotName" placeholder="Ex: Pedro" />
+    </div>
+
+    <div class="card">
+      <p class="card-title">2. Contatos que receberão o SMS</p>
+      <div id="contactsList"></div>
+      <div class="row" style="margin-top:8px;">
+        <input type="text" id="newContactName" placeholder="Nome (ex: Resgate)" style="margin-bottom:8px;" />
+        <input type="tel" id="newContactPhone" placeholder="DDD + Número" style="margin-bottom:8px;" />
+      </div>
+      <button class="btn btn-dark btn-sm" onclick="addContact()">+ Adicionar Contato</button>
+    </div>
+
+    <div class="card">
+      <p class="card-title">3. Regras do SMS Automático</p>
+      <label style="display:flex; align-items:center; gap:10px; color:#fff; margin-bottom:14px;">
+        <input type="checkbox" id="smsEnabled" style="width:26px; height:26px; accent-color:var(--green);" checked />
+        Ativar envio automático de SMS
+      </label>
+
+      <label for="smsInterval">Intervalo de envio</label>
+      <select id="smsInterval">
+        <option value="30">A cada 30 minutos</option>
+        <option value="60" selected>De 1 em 1 hora</option>
+        <option value="120">De 2 em 2 horas</option>
+        <option value="180">De 3 em 3 horas</option>
+      </select>
+
+      <label for="smsMode">Quando disparar</label>
+      <select id="smsMode">
+        <option value="always" selected>Sempre no intervalo escolhido</option>
+        <option value="offline_only">Somente se estiver sem internet</option>
+      </select>
+
+      <button class="btn btn-amber btn-sm" onclick="sendTestSMS()">✉️ Enviar SMS de Teste Agora</button>
+    </div>
+
+    <button class="btn btn-green" style="min-height:76px; font-size:24px;" onclick="startFlight()">
+      🚀 INICIAR VOO
+    </button>
+  </section>
+
+  <!-- TELA 3: EM VOO (LETRAS GIGANTES + MODO BOLSO) -->
+  <section id="screenFlight" class="screen">
+    <div class="topbar">
+      <div class="brand" id="flightPilotLabel">UP <span>PILOTO</span></div>
+      <div class="badge"><span class="dot" id="gpsDot"></span><span id="gpsStatusText">GPS...</span></div>
+    </div>
+
+    <div class="telemetry-grid">
+      <div class="metric-box">
+        <div class="metric-label">Altitude</div>
+        <div class="metric-value" id="valAlt">0</div>
+        <div class="metric-unit">metros</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Velocidade</div>
+        <div class="metric-value" id="valSpeed">0</div>
+        <div class="metric-unit">km/h</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Próx. SMS</div>
+        <div class="metric-value" id="valNextSms" style="font-size:34px; color:var(--amber);">--:--</div>
+        <div class="metric-unit">min:seg</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Fila Offline</div>
+        <div class="metric-value" id="valQueue" style="font-size:34px; color:var(--green);">0</div>
+        <div class="metric-unit">pontos</div>
+      </div>
+    </div>
+
+    <div class="coord-box" id="valCoords">Aguardando satélite GPS...</div>
+
+    <button class="btn btn-blue status-btn selected" id="btnStVoando" onclick="setFlightStatus('VOANDO', false)">
+      🪂 VOANDO
+    </button>
+    <button class="btn btn-green status-btn" id="btnStPousei" onclick="setFlightStatus('POUSEI BEM', true)">
+      ✅ POUSEI BEM (Enviar SMS)
+    </button>
+    <button class="btn btn-red status-btn" id="btnStAlerta" onclick="setFlightStatus('ATENCAO / AJUDA', true)">
+      ⚠️ ATENÇÃO / LOCAL DIFÍCIL
+    </button>
+
+    <div class="row" style="margin-top:6px;">
+      <button class="btn btn-dark btn-sm" onclick="openPocketMode()">🌙 Modo Bolso</button>
+      <button class="btn btn-dark btn-sm" onclick="sendManualSMS()">✉️ SMS Agora</button>
+    </div>
+
+    <button class="btn btn-dark btn-sm" style="margin-top:12px; border-color:var(--red); color:var(--red);" onclick="stopFlight()">
+      ⏹ Encerrar Voo
+    </button>
+  </section>
+
+  <!-- TELA 4: UP RESGATE (RADAR OFFLINE + COLAR SMS) -->
+  <section id="screenResgate" class="screen">
+    <div class="topbar">
+      <button class="btn btn-dark btn-sm" style="width:auto;" onclick="showScreen('screenHome')">← Voltar</button>
+      <div class="brand">UP <span style="color:var(--blue)">RESGATE</span></div>
+    </div>
+
+    <canvas id="radarCanvas" width="560" height="300"></canvas>
+
+    <div class="row" style="margin-bottom:14px;">
+      <button class="btn btn-dark btn-sm" onclick="changeRadarZoom(0.5)">🔍 Zoom +</button>
+      <button class="btn btn-dark btn-sm" onclick="changeRadarZoom(2)">🔎 Zoom -</button>
+      <button class="btn btn-blue btn-sm" onclick="locateResgate()">📍 Meu GPS</button>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Colar SMS Recebido do Piloto</p>
+      <textarea id="smsPasteInput" rows="3" placeholder="Cole aqui o SMS recebido (ex: RESGATE: Pedro | POUSEI BEM | Alt: 420m | https://maps.google.com/?q=-29.321,-49.723)"></textarea>
+      <button class="btn btn-green btn-sm" onclick="parsePastedSMS()">➕ Plotar Piloto no Radar</button>
+    </div>
+
+    <div id="resgatePilotsList"></div>
+  </section>
+
+  <!-- OVERLAY MODO BOLSO (TELA PRETA OLED) -->
+  <div id="pocketOverlay" onclick="handlePocketTap()">
+    <div class="pocket-status">● RASTREIO ATIVO NO BOLSO</div>
+    <div class="pocket-hint">Toque 2 vezes rápido para acender a tela</div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ======= ESTADO & ARMAZENAMENTO =======
+    const STORAGE_KEY = 'up_resgate_config_v1';
+    const PILOTS_KEY = 'up_resgate_pilots_v1';
+
+    let config = {
+      pilotName: 'Pedro',
+      contacts: [],
+      smsEnabled: true,
+      smsIntervalMin: 60,
+      smsMode: 'always'
+    };
+
+    let flight = {
+      active: false,
+      status: 'VOANDO',
+      lastPos: null,
+      watchId: null,
+      smsTimerId: null,
+      nextSmsAt: null,
+      batteryPct: '--'
+    };
+
+    let resgatePos = null;
+    let radarRangeKm = 20;
+    let resgatePilots = [];
+    let db = null;
+    let lastPocketTap = 0;
+
+    // ======= INDEXEDDB (FILA OFFLINE) =======
+    function initDB() {
+      const req = indexedDB.open('UpResgateOfflineDB', 1);
+      req.onupgradeneeded = (e) => {
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains('points')) {
+          d.createObjectStore('points', { keyPath: 'id', autoIncrement: true });
+        }
+      };
+      req.onsuccess = (e) => {
+        db = e.target.result;
+        updateQueueCount();
+      };
+    }
+
+    function savePointOffline(point) {
+      if (!db) return;
+      const tx = db.transaction('points', 'readwrite');
+      tx.objectStore('points').add(point);
+      tx.oncomplete = () => updateQueueCount();
+    }
+
+    function updateQueueCount() {
+      if (!db) return;
+      const tx = db.transaction('points', 'readonly');
+      const req = tx.objectStore('points').count();
+      req.onsuccess = () => {
+        const c = req.result || 0;
+        document.getElementById('valQueue').textContent = c;
+        document.getElementById('queueCountHome').textContent = c;
+      };
+    }
+
+    // ======= UTILITÁRIOS =======
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, 3500);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (id === 'screenResgate') drawRadar();
+    }
+
+    function loadConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) config = { ...config, ...saved };
+      } catch (e) {}
+      try {
+        const sp = JSON.parse(localStorage.getItem(PILOTS_KEY));
+        if (Array.isArray(sp)) resgatePilots = sp;
+      } catch (e) {}
+
+      document.getElementById('pilotName').value = config.pilotName || '';
+      document.getElementById('smsEnabled').checked = !!config.smsEnabled;
+      document.getElementById('smsInterval').value = String(config.smsIntervalMin || 60);
+      document.getElementById('smsMode').value = config.smsMode || 'always';
+      renderContacts();
+      renderResgatePilots();
+    }
+
+    function saveConfig() {
+      config.pilotName = document.getElementById('pilotName').value.trim() || 'Piloto';
+      config.smsEnabled = document.getElementById('smsEnabled').checked;
+      config.smsIntervalMin = parseInt(document.getElementById('smsInterval').value, 10) || 60;
+      config.smsMode = document.getElementById('smsMode').value;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    }
+
+    function updateNetStatus() {
+      const online = navigator.onLine;
+      document.getElementById('netDot').className = online ? 'dot' : 'dot offline';
+      document.getElementById('netText').textContent = online ? 'ONLINE' : 'OFFLINE OK';
+    }
+
+    // ======= CONTATOS =======
+    function renderContacts() {
+      const box = document.getElementById('contactsList');
+      if (!config.contacts.length) {
+        box.innerHTML = '<div style="color:var(--muted); font-size:15px; margin-bottom:8px;">Nenhum contato cadastrado ainda.</div>';
+        return;
+      }
+      box.innerHTML = config.contacts.map((c, idx) => `
+        <div class="contact-item">
+          <div class="contact-left">
+            <input type="checkbox" ${c.selected ? 'checked' : ''} onchange="toggleContact(${idx}, this.checked)" />
+            <div>
+              <div class="contact-name">${c.name}</div>
+              <div class="contact-phone">${c.phone}</div>
+            </div>
+          </div>
+          <button class="btn-del" onclick="removeContact(${idx})">Remover</button>
+        </div>
+      `).join('');
+    }
+
+    function addContact() {
+      const name = document.getElementById('newContactName').value.trim();
+      const phone = document.getElementById('newContactPhone').value.trim();
+      if (!name || !phone) return toast('Preencha nome e telefone.');
+      config.contacts.push({ name, phone, selected: true });
+      document.getElementById('newContactName').value = '';
+      document.getElementById('newContactPhone').value = '';
+      saveConfig();
+      renderContacts();
+    }
+
+    function toggleContact(idx, checked) {
+      config.contacts[idx].selected = checked;
+      saveConfig();
+    }
+
+    function removeContact(idx) {
+      config.contacts.splice(idx, 1);
+      saveConfig();
+      renderContacts();
+    }
+
+    function getSelectedContacts() {
+      return config.contacts.filter(c => c.selected);
+    }
+
+    // ======= SMS =======
+    function buildSmsMessage(isTest = false) {
+      const name = config.pilotName || 'Piloto';
+      if (isTest) {
+        return `TESTE UP RESGATE: ${name} conectado e pronto para voo. Bat: ${flight.batteryPct}%`;
+      }
+      const lat = flight.lastPos ? flight.lastPos.lat.toFixed(5) : '0.00000';
+      const lng = flight.lastPos ? flight.lastPos.lng.toFixed(5) : '0.00000';
+      const alt = flight.lastPos ? Math.round(flight.lastPos.alt || 0) : 0;
+      return `RESGATE: ${name} | ${flight.status} | Alt: ${alt}m | Bat: ${flight.batteryPct}% | https://maps.google.com/?q=${lat},${lng}`;
+    }
+
+    async function dispatchSMS(message) {
+      const targets = getSelectedContacts();
+      if (!targets.length) {
+        toast('Nenhum contato marcado para SMS.');
+        return false;
+      }
+      let okCount = 0;
+      for (const c of targets) {
+        try {
+          if (window.NativeBridge && typeof window.NativeBridge.sendSMS === 'function') {
+            await window.NativeBridge.sendSMS(c.phone, message);
+            okCount++;
+          }
+        } catch (err) {
+          toast('Erro SMS (' + c.name + '): ' + (err.message || err));
+        }
+      }
+      if (okCount > 0) {
+        toast(`SMS enviado para ${okCount} contato(s)!`);
+        return true;
+      }
+      return false;
+    }
+
+    async function sendTestSMS() {
+      saveConfig();
+      if (!getSelectedContacts().length) {
+        return toast('Cadastre e marque ao menos 1 contato antes de testar.');
+      }
+      await dispatchSMS(buildSmsMessage(true));
+    }
+
+    async function sendManualSMS() {
+      await dispatchSMS(buildSmsMessage(false));
+    }
+
+    // ======= VOO & GPS =======
+    async function startFlight() {
+      saveConfig();
+      if (config.smsEnabled && !getSelectedContacts().length) {
+        return toast('Atenção: marque ao menos 1 contato de SMS ou desative o SMS.');
+      }
+
+      flight.active = true;
+      flight.status = 'VOANDO';
+      document.getElementById('flightPilotLabel').innerHTML = `UP <span>${config.pilotName}</span>`;
+      showScreen('screenFlight');
+
+      const onLoc = (pos) => {
+        flight.lastPos = pos;
+        document.getElementById('gpsDot').className = 'dot';
+        document.getElementById('gpsStatusText').textContent = 'GPS OK';
+        document.getElementById('valAlt').textContent = Math.round(pos.alt || 0);
+        document.getElementById('valSpeed').textContent = Math.round(pos.speed || 0);
+        document.getElementById('valCoords').textContent = `${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)}`;
+        savePointOffline({ ...pos, status: flight.status });
+      };
+
+      // Tenta GPS nativo em 2º plano (APK)
+      let startedNative = false;
+      if (window.NativeBridge && window.NativeBridge.isNative) {
+        try {
+          startedNative = await window.NativeBridge.startBackgroundGPS(onLoc);
+        } catch (e) {}
+      }
+
+      // Fallback navegador
+      if (!startedNative && navigator.geolocation) {
+        flight.watchId = navigator.geolocation.watchPosition(
+          (p) => onLoc({
+            lat: p.coords.latitude,
+            lng: p.coords.longitude,
+            alt: p.coords.altitude || 0,
+            speed: p.coords.speed ? p.coords.speed * 3.6 : 0,
+            timestamp: Date.now()
+          }),
+          () => {
+            document.getElementById('gpsDot').className = 'dot alert';
+            document.getElementById('gpsStatusText').textContent = 'SEM GPS';
+          },
+          { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+        );
+      }
+
+      // Relógio do SMS automático
+      if (config.smsEnabled) {
+        scheduleNextSms();
+        flight.smsTimerId = setInterval(tickSmsClock, 1000);
+      } else {
+        document.getElementById('valNextSms').textContent = 'OFF';
+      }
+    }
+
+    function scheduleNextSms() {
+      flight.nextSmsAt = Date.now() + (config.smsIntervalMin * 60 * 1000);
+    }
+
+    function tickSmsClock() {
+      if (!flight.active || !config.smsEnabled || !flight.nextSmsAt) return;
+      const diff = flight.nextSmsAt - Date.now();
+      if (diff <= 0) {
+        scheduleNextSms();
+        const shouldSend = (config.smsMode === 'always') || (config.smsMode === 'offline_only' && !navigator.onLine);
+        if (shouldSend) dispatchSMS(buildSmsMessage(false));
+        return;
+      }
+      const totalSec = Math.floor(diff / 1000);
+      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      document.getElementById('valNextSms').textContent = `${m}:${s}`;
+    }
+
+    async function setFlightStatus(st, sendSmsNow) {
+      flight.status = st;
+      document.getElementById('btnStVoando').classList.toggle('selected', st === 'VOANDO');
+      document.getElementById('btnStPousei').classList.toggle('selected', st === 'POUSEI BEM');
+      document.getElementById('btnStAlerta').classList.toggle('selected', st.startsWith('ATENCAO'));
+      if (sendSmsNow) {
+        await dispatchSMS(buildSmsMessage(false));
+      } else {
+        toast('Status atualizado: ' + st);
+      }
+    }
+
+    async function stopFlight() {
+      flight.active = false;
+      if (flight.watchId !== null) {
+        navigator.geolocation.clearWatch(flight.watchId);
+        flight.watchId = null;
+      }
+      if (window.NativeBridge && window.NativeBridge.isNative) {
+        try { await window.NativeBridge.stopBackgroundGPS(); } catch (e) {}
+      }
+      if (flight.smsTimerId) {
+        clearInterval(flight.smsTimerId);
+        flight.smsTimerId = null;
+      }
+      showScreen('screenHome');
+      toast('Voo encerrado.');
+    }
+
+    // ======= MODO BOLSO =======
+    function openPocketMode() {
+      document.getElementById('pocketOverlay').classList.add('active');
+    }
+    function handlePocketTap() {
+      const now = Date.now();
+      if (now - lastPocketTap < 400) {
+        document.getElementById('pocketOverlay').classList.remove('active');
+      }
+      lastPocketTap = now;
+    }
+
+    // ======= UP RESGATE (RADAR OFFLINE + COLAR SMS) =======
+    function locateResgate() {
+      if (!navigator.geolocation) return toast('GPS indisponível.');
+      navigator.geolocation.getCurrentPosition(
+        (p) => {
+          resgatePos = { lat: p.coords.latitude, lng: p.coords.longitude };
+          drawRadar();
+          toast('Posição do resgate atualizada!');
+        },
+        () => toast('Não foi possível obter seu GPS.')
+      );
+    }
+
+    function changeRadarZoom(factor) {
+      radarRangeKm = Math.max(2, Math.min(200, Math.round(radarRangeKm * factor)));
+      drawRadar();
+    }
+
+    function parsePastedSMS() {
+      const text = document.getElementById('smsPasteInput').value.trim();
+      if (!text) return toast('Cole o texto do SMS primeiro.');
+      const coordMatch = text.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+      if (!coordMatch) return toast('Não encontrei coordenadas válidas nesse texto.');
+
+      const lat = parseFloat(coordMatch[1]);
+      const lng = parseFloat(coordMatch[2]);
+      const nameMatch = text.match(/RESGATE:\s*([^|]+)/i);
+      const statusMatch = text.match(/\|\s*(VOANDO|POUSEI BEM|ATENCAO[^|]*)/i);
+      const altMatch = text.match(/Alt:\s*(\d+)m/i);
+
+      const pilot = {
+        name: nameMatch ? nameMatch[1].trim() : 'Piloto',
+        status: statusMatch ? statusMatch[1].trim() : 'LOCALIZADO',
+        alt: altMatch ? altMatch[1] : '--',
+        lat,
+        lng,
+        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      const idx = resgatePilots.findIndex(p => p.name.toLowerCase() === pilot.name.toLowerCase());
+      if (idx >= 0) resgatePilots[idx] = pilot;
+      else resgatePilots.unshift(pilot);
+
+      localStorage.setItem(PILOTS_KEY, JSON.stringify(resgatePilots));
+      document.getElementById('smsPasteInput').value = '';
+      renderResgatePilots();
+      drawRadar();
+      toast(`Piloto ${pilot.name} plotado no radar!`);
+    }
+
+    function renderResgatePilots() {
+      const box = document.getElementById('resgatePilotsList');
+      if (!resgatePilots.length) {
+        box.innerHTML = '<div class="card" style="color:var(--muted); text-align:center;">Nenhum piloto plotado ainda. Cole um SMS acima.</div>';
+        return;
+      }
+      box.innerHTML = resgatePilots.map((p) => {
+        const cls = p.status.includes('POUSEI') ? 'status-pousei' : (p.status.includes('ATENCAO') ? 'status-alerta' : '');
+        return `
+          <div class="pilot-card ${cls}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:22px;">🪂 ${p.name}</strong>
+              <span class="badge">${p.status}</span>
+            </div>
+            <div style="color:var(--muted); font-size:15px; margin-bottom:12px;">
+              Alt: ${p.alt}m • Atualizado às ${p.time}<br>
+              Coord: ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}
+            </div>
+            <div class="row">
+              <a class="btn btn-green btn-sm" href="https://maps.google.com/?q=${p.lat},${p.lng}" target="_blank">🗺️ Google Maps</a>
+              <a class="btn btn-blue btn-sm" href="https://waze.com/ul?ll=${p.lat},${p.lng}&navigate=yes" target="_blank">🚗 Waze</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function drawRadar() {
+      const canvas = document.getElementById('radarCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const cx = w / 2, cy = h / 2;
+      const maxR = Math.min(cx, cy) - 18;
+
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, h);
+
+      // Anéis de distância
+      ctx.strokeStyle = '#1f2937';
+      ctx.lineWidth = 1.5;
+      [0.33, 0.66, 1].forEach(f => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, maxR * f, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Eixos N/S/L/O
+      ctx.beginPath();
+      ctx.moveTo(cx - maxR, cy); ctx.lineTo(cx + maxR, cy);
+      ctx.moveTo(cx, cy - maxR); ctx.lineTo(cx, cy + maxR);
+      ctx.stroke();
+
+      ctx.fillStyle = '#6b7280';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('N', cx - 5, 16);
+      ctx.fillText(`Raio: ${radarRangeKm} km`, 12, 22);
+
+      // Centro (Resgate ou primeiro piloto)
+      const center = resgatePos || (resgatePilots[0] ? { lat: resgatePilots[0].lat, lng: resgatePilots[0].lng } : null);
+      if (resgatePos) {
+        ctx.fillStyle = '#2979ff';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (!center) return;
+
+      resgatePilots.forEach(p => {
+        const dyKm = (p.lat - center.lat) * 111.32;
+        const dxKm = (p.lng - center.lng) * 111.32 * Math.cos(center.lat * Math.PI / 180);
+        const px = cx + (dxKm / radarRangeKm) * maxR;
+        const py = cy - (dyKm / radarRangeKm) * maxR;
+
+        ctx.fillStyle = p.status.includes('ATENCAO') ? '#ff1744' : '#00e676';
+        ctx.beginPath();
+        ctx.arc(px, py, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 15px sans-serif';
+        ctx.fillText(p.name, px + 10, py + 5);
+      });
+    }
+
+    // ======= INICIALIZAÇÃO =======
+    window.addEventListener('online', updateNetStatus);
+    window.addEventListener('offline', updateNetStatus);
+
+    if (navigator.getBattery) {
+      navigator.getBattery().then(b => {
+        const upd = () => { flight.batteryPct = Math.round(b.level * 100); };
+        upd();
+        b.addEventListener('levelchange', upd);
+      });
+    }
+
+    initDB();
+    loadConfig();
+    updateNetStatus();
+    document.getElementById('runtimeMode').textContent =
+      (window.NativeBridge && window.NativeBridge.isNative) ? 'APK Android Nativo (GPS 2º plano + SMS)' : 'Navegador Web';
+  </script>
+</body>
+</html>
