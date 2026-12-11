@@ -1,0 +1,8 @@
+{
+  "appId": "com.up.resgate",
+  "appName": "UP Piloto & Resgate",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#000000"
+  }
+}
